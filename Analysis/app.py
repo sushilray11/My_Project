@@ -297,6 +297,11 @@ st.markdown(f"""
         <div class="nav-subtitle">Futures &amp; Options Screener — <span style="font-size:0.72rem;opacity:0.7;">powered by yfinance</span></div>
     </div>
     <div style="display:flex;align-items:center;gap:4px">
+        <a href="https://chartink.com/dashboard/439817" target="_blank"
+           style="display:inline-block;margin-right:16px;padding:5px 13px;
+                  background:#1e40af;color:#e0f2fe;font-size:12px;font-weight:600;
+                  border-radius:6px;text-decoration:none;letter-spacing:.3px;
+                  border:1px solid #3b82f6;">📈 Chartink</a>
         {_nifty_html}
         {_sensex_html}
         <span class="nav-badge" style="margin-left:16px">F&amp;O Live</span>
@@ -690,23 +695,23 @@ def _fetch_fno_prices():
 
 
 # ── Cached price downloads ────────────────────────────────────────────────────
-@st.cache_data(ttl=3600, show_spinner=False)
+@st.cache_data(ttl=86400, show_spinner=False)
 def _dl_hist_1y(tickers_tuple):
-    """Download 1Y history. Tickers as tuple (hashable) for caching."""
+    """Download 1Y daily history. Cached 24h — daily bars don't change intraday."""
     import yfinance as yf
-    return yf.download(list(tickers_tuple), period="1y", auto_adjust=True, progress=False)
+    return yf.download(list(tickers_tuple), period="1y", auto_adjust=True, progress=False, threads=True)
 
-@st.cache_data(ttl=3600, show_spinner=False)
+@st.cache_data(ttl=86400, show_spinner=False)
 def _dl_hist_3mo(tickers_tuple):
     """Download 3-month history."""
     import yfinance as yf
     return yf.download(list(tickers_tuple), period="3mo", auto_adjust=True, progress=False, threads=True)
 
-@st.cache_data(ttl=3600, show_spinner=False)
+@st.cache_data(ttl=86400, show_spinner=False)
 def _dl_hist_1mo(tickers_tuple):
     """Download 1-month history."""
     import yfinance as yf
-    return yf.download(list(tickers_tuple), period="1mo", auto_adjust=True, progress=False)
+    return yf.download(list(tickers_tuple), period="1mo", auto_adjust=True, progress=False, threads=True)
 
 @st.cache_data(ttl=300, show_spinner=False)
 def _load_history():
@@ -823,15 +828,23 @@ def _load_export_section(section_key):
     """Load a screener section from today's screener_master.xlsx sheet. Returns (rows, date) or ([], None)."""
     import os as _ose, datetime as _dt
     _master = _ose.path.join(_ose.path.dirname(_ose.path.abspath(__file__)), "exports", "screener_master.xlsx")
-    _today = str(_dt.date.today())
+    _today = _dt.date.today()
+    # On Saturday or Sunday, look for last Friday's sheet
+    _wd = _today.weekday()
+    if _wd == 5:    # Saturday → 1 day back
+        _lookup = str(_today - _dt.timedelta(days=1))
+    elif _wd == 6:  # Sunday → 2 days back
+        _lookup = str(_today - _dt.timedelta(days=2))
+    else:
+        _lookup = str(_today)
     if not _ose.path.exists(_master):
         return [], None
     try:
         import openpyxl as _oxl
         _wb = _oxl.load_workbook(_master, read_only=True, data_only=True)
-        if _today not in _wb.sheetnames:
+        if _lookup not in _wb.sheetnames:
             return [], None
-        _ws = _wb[_today]
+        _ws = _wb[_lookup]
         _raw = list(_ws.iter_rows(values_only=True))
         _yn = {"Yes": "✅", "No": "❌"}
         _tick_cols = {"Net Accum", "At Support", "Rising Lows", "Entry Trigger", "Full Trend"}
@@ -853,7 +866,7 @@ def _load_export_section(section_key):
                     _stk = str(_d["Stock"]).strip()
                     _d["Stock"] = f"https://www.tradingview.com/chart/?symbol=NSE:{_stk}"
                     _rows.append(_d)
-                return _rows, _today
+                return _rows, _lookup
     except Exception:
         pass
     return [], None

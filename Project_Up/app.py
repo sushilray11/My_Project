@@ -176,6 +176,7 @@ st.markdown("""
         <div class="nav-subtitle">NSE Short-Term Bullish Screener — NSE Setup Screener &nbsp;·&nbsp; <span style="font-size:0.72rem;opacity:0.7;">powered by Zerodha + yfinance</span></div>
     </div>
     <div style="display:flex;gap:8px;align-items:center;">
+        <a href="https://chartink.com/dashboard/423410" target="_blank" style="background:#10b981;color:#ecfdf5;padding:5px 14px;border-radius:20px;font-size:0.75rem;font-weight:600;letter-spacing:0.03em;text-decoration:none;">Chartink</a>
         <span class="nav-badge">Mkt Cap ₹1000 Cr – ₹50,000 Cr · Above 200 EMA</span>
         <span class="nav-badge">Top 15 setups · Backtest included</span>
     </div>
@@ -449,6 +450,52 @@ def _write_formatted_excel(path, sheets):
 # ── Main UI ────────────────────────────────────────────────────────────────────
 st.markdown('<div class="section-body">', unsafe_allow_html=True)
 
+
+def _load_history_section(section_key):
+    """Load a section from today's (or last Friday's on weekends) history.xlsx sheet. Returns (rows, date) or ([], None)."""
+    import os as _ose, datetime as _dt
+    _hist = _ose.path.join(_ose.path.dirname(_ose.path.abspath(__file__)), "history.xlsx")
+    _today = _dt.date.today()
+    _wd = _today.weekday()
+    if _wd == 5:    # Saturday → Friday
+        _lookup = str(_today - _dt.timedelta(days=1))
+    elif _wd == 6:  # Sunday → Friday
+        _lookup = str(_today - _dt.timedelta(days=2))
+    else:
+        _lookup = str(_today)
+    if not _ose.path.exists(_hist):
+        return [], None
+    try:
+        import openpyxl as _oxl
+        _wb = _oxl.load_workbook(_hist, read_only=True, data_only=True)
+        if _lookup not in _wb.sheetnames:
+            return [], None
+        _ws = _wb[_lookup]
+        _raw = list(_ws.iter_rows(values_only=True))
+        _yn = {"Yes": "✅", "No": "❌"}
+        _tick_cols = {"Prior Uptrend", "3D Squeeze", "Net Accum", "Rising Lows", "Entry Trigger"}
+        for _si, _row in enumerate(_raw):
+            if _row[0] and section_key in str(_row[0]).upper():
+                _hdrs = [str(v).strip() for v in _raw[_si + 1] if v is not None and str(v).strip() not in ("None", "")]
+                _rows = []
+                for _dr in _raw[_si + 2:]:
+                    if not _dr[0]:
+                        break
+                    _d = {_hdrs[_ci]: _dr[_ci] for _ci in range(len(_hdrs)) if _ci < len(_dr)}
+                    if not _d.get("Stock"):
+                        break
+                    for _c in _tick_cols:
+                        if _c in _d:
+                            _d[_c] = _yn.get(str(_d[_c]), _d[_c])
+                    _stk = str(_d["Stock"]).strip()
+                    _d["Stock"] = f"https://www.tradingview.com/chart/?symbol=NSE:{_stk}"
+                    _rows.append(_d)
+                return _rows, _lookup
+    except Exception:
+        pass
+    return [], None
+
+
 tab1, tab4, tab5, tab2, tab3, tab6 = st.tabs(["🚀 Upside Setup", "🔍 Bottom Formation", "📦 Consolidation", "🏆 Top Performers", "📊 Backtest (Last 10 Days)", "📅 History"])
 
 # ── TAB 1: SCREENER ────────────────────────────────────────────────────────────
@@ -459,9 +506,26 @@ with tab1:
         "Best for 1–7 day upside trades."
     )
 
+    # Auto-load from today's history.xlsx when market is closed
+    if not _nse_market_open() and "up_data" not in st.session_state:
+        _auto_up, _auto_up_dt = _load_history_section("UPSIDE SETUP")
+        if _auto_up:
+            st.session_state["up_data"] = _auto_up
+            st.session_state["up_requested"] = True
+            st.session_state["up_from_history"] = _auto_up_dt
+
     if st.button("🚀 Find Top Upside Setups", key="run_screener"):
         st.session_state.pop("up_data", None)
+        st.session_state.pop("up_from_history", None)
+        if not _nse_market_open():
+            _auto_up, _auto_up_dt = _load_history_section("UPSIDE SETUP")
+            if _auto_up:
+                st.session_state["up_data"] = _auto_up
+                st.session_state["up_from_history"] = _auto_up_dt
         st.session_state["up_requested"] = True
+
+    if st.session_state.get("up_from_history"):
+        st.caption(f"🕐 Market closed — showing 3PM export data from {st.session_state['up_from_history']}")
 
     if st.session_state.get("up_requested"):
         if "up_data" not in st.session_state:
@@ -721,17 +785,107 @@ with tab1:
         else:
             st.info("No stocks met all criteria right now. Try again at or after market close (3:30 PM IST).")
 
+# ── Shared helper: compute and save today's top movers ────────────────────────
+def _refresh_top_performers(progress_placeholder=None):
+    """Download 5-day prices for all NSE symbols and save top 50 daily movers."""
+    import yfinance as _yf_top, datetime as _dt2
+    symbols, names, _ = _fetch_universe()
+    if not symbols:
+        return None, "Could not fetch stock universe."
+    tickers = [f"{s}.NS" for s in symbols]
+    BATCH, rows = 400, []
+    batches = [tickers[i:i+BATCH] for i in range(0, len(tickers), BATCH)]
+    for bi, batch in enumerate(batches):
+        if progress_placeholder:
+            progress_placeholder.progress(
+                (bi + 1) / len(batches),
+                text=f"Downloading 5-day price data — batch {bi+1}/{len(batches)}…"
+            )
+        try:
+            dh = _yf_top.download(batch, period="5d", auto_adjust=True, progress=False, threads=True)
+            if dh.empty:
+                continue
+            close_df = dh["Close"] if isinstance(dh.columns, pd.MultiIndex) else dh
+            if isinstance(close_df, pd.Series):
+                close_df = close_df.to_frame(name=batch[0])
+            for sym_ns in batch:
+                if sym_ns not in close_df.columns:
+                    continue
+                s = close_df[sym_ns].dropna()
+                if len(s) < 2:
+                    continue
+                price = float(s.iloc[-1])
+                prev  = float(s.iloc[-2])
+                if prev <= 0 or price < 1:
+                    continue
+                chg_pct = round((price - prev) / prev * 100, 2)
+                if abs(chg_pct) > 40:
+                    continue
+                rows.append({"Stock": sym_ns.replace(".NS", ""), "Change %": chg_pct, "Price (₹)": round(price, 2)})
+        except Exception:
+            pass
+    if progress_placeholder:
+        progress_placeholder.empty()
+    if not rows:
+        return None, "No price data returned."
+    _today = _dt2.date.today()
+    while _today.weekday() >= 5:
+        _today -= _dt2.timedelta(days=1)
+    date_str = str(_today)
+    df_today = (pd.DataFrame(rows).sort_values("Change %", ascending=False).head(50).reset_index(drop=True))
+    df_today.index += 1
+    _dtp = _os.path.join(_DIR, "dailyTop.xlsx")
+    existing = {}
+    if _os.path.exists(_dtp):
+        try:
+            _xl = pd.ExcelFile(_dtp)
+            for _sh in _xl.sheet_names:
+                existing[_sh] = _xl.parse(_sh)
+        except Exception:
+            pass
+    existing[date_str] = df_today
+    sorted_dates = sorted(existing.keys())[-30:]
+    _write_formatted_excel(_dtp, {d: existing[d] for d in sorted_dates})
+    top_gain = df_today["Change %"].iloc[0] if not df_today.empty else 0
+    return df_today, f"Saved — {len(df_today)} stocks · Top gain: {top_gain:+.2f}%"
+
 # ── TAB 2: TOP PERFORMERS ─────────────────────────────────────────────────────
 with tab2:
     st.caption(
-        "Top 30 daily movers for each of the last 7 trading days — most recent date shown first. "
+        "Top 50 daily movers for each of the last 7 trading days — most recent date shown first. "
         "Expand any date to see its full stock list with Change % and Price."
     )
 
     _daily_top_path = _os.path.join(_DIR, "dailyTop.xlsx")
 
+    # Determine today's trading date (roll back over weekends)
+    _tp_today = _dt.date.today()
+    while _tp_today.weekday() >= 5:
+        _tp_today -= _dt.timedelta(days=1)
+    _tp_today_str = str(_tp_today)
+
+    # IST time (UTC+5:30) — fetch live if weekday before 3 PM
+    _ist_now = _dt.datetime.utcnow() + _dt.timedelta(hours=5, minutes=30)
+    _fetch_live = (_ist_now.weekday() < 5) and (_ist_now.time() < _dt.time(15, 0))
+
+    # Check if today's sheet already exists in the Excel
+    _has_today = False
+    if _os.path.exists(_daily_top_path):
+        try:
+            _has_today = _tp_today_str in pd.ExcelFile(_daily_top_path).sheet_names
+        except Exception:
+            pass
+
+    # Fetch from market: always during market hours (before 3 PM), or if Excel missing today's data
+    if _fetch_live or not _has_today:
+        _fetch_label = "Market open — fetching live data…" if _fetch_live else "Today's data not in Excel — fetching from market…"
+        with st.spinner(_fetch_label):
+            _prog_auto = st.progress(0, text="Downloading 5-day price data…")
+            _, _auto_msg = _refresh_top_performers(progress_placeholder=_prog_auto)
+        st.caption(f"Live fetch: {_auto_msg}" if _fetch_live else f"Auto-fetched: {_auto_msg}")
+
     if not _os.path.exists(_daily_top_path):
-        st.warning("No dailyTop.xlsx found. Run the daily script to generate it.")
+        st.warning("No data available — check your internet connection and reload.")
     else:
         try:
             xl_dt      = pd.ExcelFile(_daily_top_path)
@@ -1089,9 +1243,25 @@ with tab4:
         "where the move up hasn't started yet. Similar to how SUNTV looked before its 40% run."
     )
 
+    if not _nse_market_open() and "bottom_data" not in st.session_state:
+        _auto_bot, _auto_bot_dt = _load_history_section("BOTTOM FORMATION")
+        if _auto_bot:
+            st.session_state["bottom_data"] = _auto_bot
+            st.session_state["bottom_requested"] = True
+            st.session_state["bottom_from_history"] = _auto_bot_dt
+
     if st.button("🔍 Scan Bottom Formations", key="run_bottom"):
         st.session_state.pop("bottom_data", None)
+        st.session_state.pop("bottom_from_history", None)
+        if not _nse_market_open():
+            _auto_bot, _auto_bot_dt = _load_history_section("BOTTOM FORMATION")
+            if _auto_bot:
+                st.session_state["bottom_data"] = _auto_bot
+                st.session_state["bottom_from_history"] = _auto_bot_dt
         st.session_state["bottom_requested"] = True
+
+    if st.session_state.get("bottom_from_history"):
+        st.caption(f"🕐 Market closed — showing 3PM export data from {st.session_state['bottom_from_history']}")
 
     if st.session_state.get("bottom_requested"):
         if "bottom_data" not in st.session_state:
@@ -1256,8 +1426,8 @@ with tab4:
         for col, label, val in [
             (b1, "Stocks Scanned",  f"{scanned:,}"),
             (b2, "Setups Found",    f"{len(bottom_rows)}"),
-            (b3, "High Conviction", f"{sum(1 for r in bottom_rows if r['Score /9'] >= 7)} (Score ≥ 7)"),
-            (b4, "Vol Dry-up",      f"{sum(1 for r in bottom_rows if r['Vol Dry-up'] == '✅')} stocks"),
+            (b3, "High Conviction", f"{sum(1 for r in bottom_rows if (r.get('Score /9') or 0) >= 7)} (Score ≥ 7)"),
+            (b4, "Vol Dry-up",      f"{sum(1 for r in bottom_rows if r.get('Vol Dry-up') == '✅')} stocks"),
         ]:
             col.markdown(
                 f'<div style="background:white;border-left:3px solid #10b981;border-radius:7px;'
@@ -1332,9 +1502,25 @@ with tab5:
         "strong breakout. These are already in an uptrend, just pausing before the next leg up."
     )
 
+    if not _nse_market_open() and "consol_data" not in st.session_state:
+        _auto_con, _auto_con_dt = _load_history_section("CONSOLIDATION")
+        if _auto_con:
+            st.session_state["consol_data"] = _auto_con
+            st.session_state["consol_requested"] = True
+            st.session_state["consol_from_history"] = _auto_con_dt
+
     if st.button("📦 Scan Consolidation Setups", key="run_consol"):
         st.session_state.pop("consol_data", None)
+        st.session_state.pop("consol_from_history", None)
+        if not _nse_market_open():
+            _auto_con, _auto_con_dt = _load_history_section("CONSOLIDATION")
+            if _auto_con:
+                st.session_state["consol_data"] = _auto_con
+                st.session_state["consol_from_history"] = _auto_con_dt
         st.session_state["consol_requested"] = True
+
+    if st.session_state.get("consol_from_history"):
+        st.caption(f"🕐 Market closed — showing 3PM export data from {st.session_state['consol_from_history']}")
 
     if st.session_state.get("consol_requested"):
         if "consol_data" not in st.session_state:
@@ -1505,8 +1691,8 @@ with tab5:
         for col, label, val in [
             (c1, "Stocks Scanned",  f"{scanned:,}"),
             (c2, "Setups Found",    f"{len(consol_rows)}"),
-            (c3, "High Conviction", f"{sum(1 for r in consol_rows if r['Score /9'] >= 7)} (Score ≥ 7)"),
-            (c4, "Vol Dry-up",      f"{sum(1 for r in consol_rows if r['Vol Dry-up'] == '✅')} stocks"),
+            (c3, "High Conviction", f"{sum(1 for r in consol_rows if (r.get('Score /9') or 0) >= 7)} (Score ≥ 7)"),
+            (c4, "Vol Dry-up",      f"{sum(1 for r in consol_rows if r.get('Vol Dry-up') == '✅')} stocks"),
         ]:
             col.markdown(
                 f'<div style="background:white;border-left:3px solid #10b981;border-radius:7px;'

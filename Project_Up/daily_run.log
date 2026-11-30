@@ -1730,3 +1730,913 @@ ModuleNotFoundError: No module named 'pandas'
 [15:04:24] Consolidation scan: 995 candidates
 [15:04:24] Consolidation: 3 setups found
 [15:04:25] Combined history saved → 2026-11-11  (Upside: 15, Bottom: 20, Consol: 3)
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:46] Project Up — daily screener starting
+[15:00:46] Universe: 2645 stocks (cache)
+[15:00:46] Downloading 2645 tickers in 7 batches…
+[15:00:46]   Batch 1/7 (400 stocks)
+[15:01:04]   Batch 2/7 (400 stocks)
+[15:01:19]   Batch 3/7 (400 stocks)
+[15:01:35]   Batch 4/7 (400 stocks)
+[15:01:50]   Batch 5/7 (400 stocks)
+[15:02:08]   Batch 6/7 (400 stocks)
+[15:02:28]   Batch 7/7 (245 stocks)
+[15:02:39] Market open — fetching live 5-min prices…
+
+1 Failed download:
+['BGLOBAL.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+5 Failed downloads:
+['EDUCOMP.NS', 'CMICABLES.NS', 'CEREBRAINT.NS', 'CLCIND.NS', 'ELCIDIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+2 Failed downloads:
+['INDPRUD.NS', 'IMPEXFERRO.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+6 Failed downloads:
+['KALYANI.NS', 'MPDL.NS', 'KAMANWALA.NS', 'NAGAFERT.NS', 'LADDERUP.NS', 'LASA.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+3 Failed downloads:
+['RAJVIR.NS', 'SAB.NS', 'RSDFIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+4 Failed downloads:
+['SELMC.NS', 'SHERVANI.NS', 'SKIL.NS', 'SIMPLXREA.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+4 Failed downloads:
+['WILLAMAGOR.NS', 'UNIVAFOODS.NS', 'UPHOT.NS', 'VASUPRADA.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+[15:04:30] Live prices fetched for 2620 stocks
+[15:04:30] 200 EMA filter: 1002 pass
+[15:04:37]   Mcap check 100/1002: 61 qualifying
+[15:04:43]   Mcap check 200/1002: 137 qualifying
+[15:04:48]   Mcap check 300/1002: 205 qualifying
+[15:04:57]   Mcap check 400/1002: 279 qualifying
+[15:05:05]   Mcap check 500/1002: 347 qualifying
+[15:05:10]   Mcap check 600/1002: 415 qualifying
+[15:05:17]   Mcap check 700/1002: 484 qualifying
+[15:05:22]   Mcap check 800/1002: 552 qualifying
+[15:05:27]   Mcap check 900/1002: 624 qualifying
+[15:05:35]   Mcap check 1000/1002: 690 qualifying
+[15:05:35] Mkt Cap filter: 692 pass
+[15:05:35] Scoring complete: 37 stocks qualify (score ≥ 5)
+[15:05:35] Top 15 picks:
+[15:05:35]    1. TBOTEK        Score 7/10  Vol 0.6x  Price ₹1620.0
+[15:05:35]    2. QUESS         Score 7/10  Vol 0.5x  Price ₹344.85
+[15:05:35]    3. IOLCP         Score 7/10  Vol 0.4x  Price ₹204.85
+[15:05:35]    4. PERSISTENT    Score 7/10  Vol 0.4x  Price ₹6033.0
+[15:05:35]    5. USHAMART      Score 7/10  Vol 0.2x  Price ₹488.7
+[15:05:35]    6. GUJALKALI     Score 7/10  Vol 0.1x  Price ₹602.2
+[15:05:35]    7. PRIMESECU     Score 7/10  Vol 0.0x  Price ₹301.65
+[15:05:35]    8. DCBBANK       Score 6/10  Vol 2.7x  Price ₹228.21
+[15:05:35]    9. TMB           Score 6/10  Vol 1.4x  Price ₹893.45
+[15:05:35]   10. SKYGOLD       Score 6/10  Vol 1.1x  Price ₹1048.8
+[15:05:35]   11. ABDL          Score 6/10  Vol 1.1x  Price ₹754.5
+[15:05:35]   12. UDS           Score 6/10  Vol 0.8x  Price ₹217.73
+[15:05:35]   13. FEDFINA       Score 6/10  Vol 0.7x  Price ₹164.16
+[15:05:35]   14. KFINTECH      Score 6/10  Vol 0.7x  Price ₹962.25
+[15:05:35]   15. POONAWALLA    Score 6/10  Vol 0.7x  Price ₹493.4
+[15:05:36] Daily Top saved → /Users/I325211/Local_Project/Project_Up/dailyTop.xlsx  (30 dates stored)
+[15:05:36] Bottom Formation scan: 1000 candidates
+[15:05:36] Bottom Formation: 138 setups found
+[15:05:36] Consolidation scan: 1000 candidates
+[15:05:36] Consolidation: 2 setups found
+[15:05:38] Combined history saved → 2026-11-12  (Upside: 15, Bottom: 20, Consol: 2)
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:08] Project Up — daily screener starting
+[15:00:08] Universe: 2645 stocks (cache)
+[15:00:08] Downloading 2645 tickers in 7 batches…
+[15:00:08]   Batch 1/7 (400 stocks)
+[15:00:27]   Batch 2/7 (400 stocks)
+[15:00:44]   Batch 3/7 (400 stocks)
+[15:01:05]   Batch 4/7 (400 stocks)
+[15:01:23]   Batch 5/7 (400 stocks)
+[15:01:41]   Batch 6/7 (400 stocks)
+[15:01:58]   Batch 7/7 (245 stocks)
+[15:02:10] Market open — fetching live 5-min prices…
+
+1 Failed download:
+['BGLOBAL.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+7 Failed downloads:
+['EDUCOMP.NS', 'COMPEAU.NS', 'CLCIND.NS', 'CURAA.NS', 'CMICABLES.NS', 'CEREBRAINT.NS', 'ELCIDIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+2 Failed downloads:
+['IMPEXFERRO.NS', 'INDPRUD.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+4 Failed downloads:
+['NAGAFERT.NS', 'LASA.NS', 'MPDL.NS', 'KALYANI.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+1 Failed download:
+['RAJVIR.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+3 Failed downloads:
+['TERAI.NS', 'SELMC.NS', 'SKIL.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+4 Failed downloads:
+['UNIVAFOODS.NS', 'VASUPRADA.NS', 'WEIZMANIND.NS', 'WILLAMAGOR.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+[15:04:08] Live prices fetched for 2623 stocks
+[15:04:08] 200 EMA filter: 978 pass
+[15:04:12]   Mcap check 100/978: 63 qualifying
+[15:04:14]   Mcap check 200/978: 139 qualifying
+[15:04:18]   Mcap check 300/978: 208 qualifying
+[15:04:21]   Mcap check 400/978: 285 qualifying
+[15:04:23]   Mcap check 500/978: 352 qualifying
+[15:04:25]   Mcap check 600/978: 422 qualifying
+[15:04:28]   Mcap check 700/978: 494 qualifying
+[15:04:30]   Mcap check 800/978: 560 qualifying
+[15:04:32]   Mcap check 900/978: 625 qualifying
+[15:04:34] Mkt Cap filter: 680 pass
+[15:04:34] Scoring complete: 64 stocks qualify (score ≥ 5)
+[15:04:34] Top 15 picks:
+[15:04:34]    1. NUVOCO        Score 8/10  Vol 0.3x  Price ₹341.8
+[15:04:34]    2. GAIL          Score 7/10  Vol 0.7x  Price ₹186.86
+[15:04:34]    3. BHEL          Score 7/10  Vol 0.6x  Price ₹434.6
+[15:04:34]    4. RBLBANK       Score 7/10  Vol 0.5x  Price ₹385.6
+[15:04:34]    5. AVL           Score 7/10  Vol 0.5x  Price ₹568.65
+[15:04:34]    6. GUJTHEM       Score 7/10  Vol 0.4x  Price ₹387.45
+[15:04:34]    7. NEOGEN        Score 7/10  Vol 0.4x  Price ₹2816.2
+[15:04:34]    8. SONACOMS      Score 7/10  Vol 0.3x  Price ₹919.0
+[15:04:34]    9. SUNTV         Score 7/10  Vol 0.3x  Price ₹646.8
+[15:04:34]   10. UJJIVANSFB    Score 7/10  Vol 0.3x  Price ₹60.54
+[15:04:34]   11. FEDERALBNK    Score 7/10  Vol 0.3x  Price ₹359.35
+[15:04:34]   12. STYL          Score 7/10  Vol 0.3x  Price ₹337.6
+[15:04:34]   13. GOKULAGRO     Score 7/10  Vol 0.3x  Price ₹226.88
+[15:04:34]   14. MRPL          Score 7/10  Vol 0.3x  Price ₹178.6
+[15:04:34]   15. URBANCO       Score 6/10  Vol 0.9x  Price ₹168.79
+[15:04:35] Daily Top saved → /Users/I325211/Local_Project/Project_Up/dailyTop.xlsx  (30 dates stored)
+[15:04:35] Bottom Formation scan: 1007 candidates
+[15:04:35] Bottom Formation: 193 setups found
+[15:04:35] Consolidation scan: 1007 candidates
+[15:04:35] Consolidation: 2 setups found
+[15:04:37] Combined history saved → 2026-11-13  (Upside: 15, Bottom: 20, Consol: 2)
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:06] Project Up — daily screener starting
+[15:00:06] Universe: 2646 stocks (live NSE)
+[15:00:06] Downloading 2646 tickers in 7 batches…
+[15:00:06]   Batch 1/7 (400 stocks)
+[15:00:27]   Batch 2/7 (400 stocks)
+[15:00:44]   Batch 3/7 (400 stocks)
+[15:01:00]   Batch 4/7 (400 stocks)
+[15:01:17]   Batch 5/7 (400 stocks)
+[15:01:35]   Batch 6/7 (400 stocks)
+[15:01:54]   Batch 7/7 (246 stocks)
+[15:02:04] Market open — fetching live 5-min prices…
+
+1 Failed download:
+['ELCIDIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+1 Failed download:
+['ICDSLTD.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+3 Failed downloads:
+['NBIFIN.NS', 'MADHAV.NS', 'KALYANI.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+1 Failed download:
+['RAJVIR.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+1 Failed download:
+['SHERVANI.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+2 Failed downloads:
+['WILLAMAGOR.NS', 'WEIZMANIND.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+[15:03:56] Live prices fetched for 2637 stocks
+[15:03:56] 200 EMA filter: 917 pass
+[15:04:19]   Mcap check 100/917: 67 qualifying
+[15:04:39]   Mcap check 200/917: 141 qualifying
+[15:04:59]   Mcap check 300/917: 212 qualifying
+[15:05:18]   Mcap check 400/917: 289 qualifying
+$KALYANI.NS: possibly delisted; no price data found  (period=5d)
+[15:05:40]   Mcap check 500/917: 353 qualifying
+[15:06:05]   Mcap check 600/917: 418 qualifying
+[15:06:28]   Mcap check 700/917: 491 qualifying
+[15:06:53]   Mcap check 800/917: 560 qualifying
+[15:07:18]   Mcap check 900/917: 628 qualifying
+[15:07:21] Mkt Cap filter: 642 pass
+[15:07:22] Scoring complete: 57 stocks qualify (score ≥ 5)
+[15:07:22] Top 15 picks:
+[15:07:22]    1. WEWORK        Score 8/10  Vol 0.3x  Price ₹702.45
+[15:07:22]    2. GOODLUCK      Score 7/10  Vol 0.6x  Price ₹560.55
+[15:07:22]    3. RKFORGE       Score 7/10  Vol 0.6x  Price ₹790.2
+[15:07:22]    4. SJS           Score 7/10  Vol 0.6x  Price ₹2100.3
+[15:07:22]    5. FEDERALBNK    Score 7/10  Vol 0.6x  Price ₹361.7
+[15:07:22]    6. XPROINDIA     Score 7/10  Vol 0.6x  Price ₹1201.7
+[15:07:22]    7. LUMAXIND      Score 7/10  Vol 0.6x  Price ₹5762.0
+[15:07:22]    8. BANCOINDIA    Score 7/10  Vol 0.5x  Price ₹673.15
+[15:07:22]    9. NUVOCO        Score 7/10  Vol 0.4x  Price ₹345.4
+[15:07:22]   10. ICIL          Score 7/10  Vol 0.3x  Price ₹544.5
+[15:07:22]   11. POONAWALLA    Score 7/10  Vol 0.2x  Price ₹490.8
+[15:07:22]   12. BEML          Score 7/10  Vol 0.2x  Price ₹2058.2
+[15:07:22]   13. INDOCO        Score 7/10  Vol 0.2x  Price ₹227.99
+[15:07:22]   14. GRAPHITE      Score 6/10  Vol 0.8x  Price ₹800.3
+[15:07:22]   15. VHL           Score 6/10  Vol 0.7x  Price ₹3690.0
+[15:07:22] Daily Top saved → /Users/I325211/Local_Project/Project_Up/dailyTop.xlsx  (30 dates stored)
+[15:07:22] Bottom Formation scan: 1008 candidates
+[15:07:22] Bottom Formation: 197 setups found
+[15:07:22] Consolidation scan: 1008 candidates
+[15:07:22] Consolidation: 3 setups found
+[15:07:23] Combined history saved → 2026-11-16  (Upside: 15, Bottom: 20, Consol: 3)
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:06] Project Up — daily screener starting
+[15:00:06] Universe: 2646 stocks (cache)
+[15:00:06] Downloading 2646 tickers in 7 batches…
+[15:00:06]   Batch 1/7 (400 stocks)
+
+1 Failed download:
+['AIIL.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+[15:00:21]   Batch 2/7 (400 stocks)
+[15:00:33]   Batch 3/7 (400 stocks)
+[15:00:44]   Batch 4/7 (400 stocks)
+[15:00:55]   Batch 5/7 (400 stocks)
+[15:01:08]   Batch 6/7 (400 stocks)
+[15:01:18]   Batch 7/7 (246 stocks)
+
+1 Failed download:
+['WAKEFIT.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+[15:01:31] Market open — fetching live 5-min prices…
+
+1 Failed download:
+['BGLOBAL.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+5 Failed downloads:
+['ELCIDIN.NS', 'CMICABLES.NS', 'EDUCOMP.NS', 'CLCIND.NS', 'CEREBRAINT.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+1 Failed download:
+['IMPEXFERRO.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+6 Failed downloads:
+['KALYANI.NS', 'MPDL.NS', 'LASA.NS', 'NAGAFERT.NS', 'MADHAV.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+['MOTILALOFS.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10001 milliseconds with 1176 out of 1876 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+
+1 Failed download:
+['RAJVIR.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+4 Failed downloads:
+['SAYAJIHOTL.NS', 'SELMC.NS', 'SUVID-RE.NS', 'SKIL.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+5 Failed downloads:
+['VASUPRADA.NS', 'WILLAMAGOR.NS', 'UNIVAFOODS.NS', 'ZENITHEXPO.NS', 'WHBRADY.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+[15:03:02] Live prices fetched for 2623 stocks
+[15:03:02] 200 EMA filter: 918 pass
+[15:03:09]   Mcap check 100/918: 68 qualifying
+[15:03:09]   Mcap check 200/918: 139 qualifying
+[15:03:10]   Mcap check 300/918: 212 qualifying
+[15:03:10]   Mcap check 400/918: 287 qualifying
+[15:03:11]   Mcap check 500/918: 350 qualifying
+[15:03:11]   Mcap check 600/918: 416 qualifying
+[15:03:12]   Mcap check 700/918: 491 qualifying
+[15:03:13]   Mcap check 800/918: 561 qualifying
+[15:03:14]   Mcap check 900/918: 627 qualifying
+[15:03:14] Mkt Cap filter: 641 pass
+[15:03:14] Scoring complete: 41 stocks qualify (score ≥ 5)
+[15:03:14] Top 15 picks:
+[15:03:14]    1. WEWORK        Score 7/10  Vol 0.5x  Price ₹697.9
+[15:03:14]    2. ABCAPITAL     Score 7/10  Vol 0.4x  Price ₹412.6
+[15:03:14]    3. ROSSTECH      Score 7/10  Vol 0.4x  Price ₹1557.0
+[15:03:14]    4. BAJAJHLDNG    Score 7/10  Vol 0.3x  Price ₹11387.0
+[15:03:14]    5. CRAFTSMAN     Score 7/10  Vol 0.2x  Price ₹11214.0
+[15:03:14]    6. STYLAMIND     Score 7/10  Vol 0.2x  Price ₹3231.0
+[15:03:14]    7. WESTLIFE      Score 7/10  Vol 0.2x  Price ₹670.7
+[15:03:14]    8. DALMIASUG     Score 7/10  Vol 0.2x  Price ₹485.65
+[15:03:14]    9. PACEDIGITK    Score 6/10  Vol 5.9x  Price ₹177.87
+[15:03:14]   10. RAYMOND       Score 6/10  Vol 1.0x  Price ₹1218.5
+[15:03:14]   11. SPORTKING     Score 6/10  Vol 1.0x  Price ₹221.8
+[15:03:14]   12. AEROENTER     Score 6/10  Vol 0.8x  Price ₹133.0
+[15:03:14]   13. HERITGFOOD    Score 6/10  Vol 0.7x  Price ₹383.9
+[15:03:14]   14. SURAKSHA      Score 6/10  Vol 0.6x  Price ₹352.05
+[15:03:14]   15. MUFIN         Score 6/10  Vol 0.6x  Price ₹139.4
+
+1 Failed download:
+['ELCIDIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=5d)')
+[15:04:37] Daily Top saved → /Users/I325211/Local_Project/Project_Up/dailyTop.xlsx  (30 dates, top gain: +20.00%)
+[15:04:37] Bottom Formation scan: 1011 candidates
+[15:04:37] Bottom Formation: 124 setups found
+[15:04:37] Consolidation scan: 1011 candidates
+[15:04:37] Consolidation: 4 setups found
+[15:04:38] Combined history saved → 2026-11-17  (Upside: 15, Bottom: 20, Consol: 4)
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:07] Project Up — daily screener starting
+[15:00:07] Universe: 2646 stocks (cache)
+[15:00:07] Downloading 2646 tickers in 7 batches…
+[15:00:07]   Batch 1/7 (400 stocks)
+
+1 Failed download:
+['ASIANPAINT.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10002 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+[15:00:22]   Batch 2/7 (400 stocks)
+[15:00:33]   Batch 3/7 (400 stocks)
+[15:00:44]   Batch 4/7 (400 stocks)
+[15:00:55]   Batch 5/7 (400 stocks)
+
+1 Failed download:
+['ONELIFECAP.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10001 milliseconds with 1392 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+[15:01:16]   Batch 6/7 (400 stocks)
+[15:01:28]   Batch 7/7 (246 stocks)
+[15:01:36] Market open — fetching live 5-min prices…
+
+4 Failed downloads:
+['ARENTERP.NS', 'APOORVA.NS', 'BGLOBAL.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+['BHARATFORG.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+
+7 Failed downloads:
+['CMICABLES.NS', 'DRAGARWQ.NS', 'ELPROINTL.NS', 'ELCIDIN.NS', 'CLCIND.NS', 'CEREBRAINT.NS', 'EDUCOMP.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+3 Failed downloads:
+['IMPEXFERRO.NS', 'GKB.NS', 'GOLDENTOBC.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+5 Failed downloads:
+['KALYANI.NS', 'NEAGI.NS', 'LASA.NS', 'LOYALTEX.NS', 'NAGAFERT.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+4 Failed downloads:
+['RETAIL.NS', 'RAJVIR.NS', 'PANSARI.NS', 'POLYSPIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+5 Failed downloads:
+['SELMC.NS', 'SKIL.NS', 'THACKER.NS', 'SAMBANDAM.NS', 'SUVID-RE.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+6 Failed downloads:
+['WILLAMAGOR.NS', 'WHBRADY.NS', 'ZENITHEXPO.NS', 'VASUPRADA.NS', 'UNIVAFOODS.NS', 'UPHOT.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+[15:02:59] Live prices fetched for 2612 stocks
+[15:02:59] 200 EMA filter: 878 pass
+[15:03:09]   Mcap check 100/878: 70 qualifying
+[15:03:21]   Mcap check 200/878: 137 qualifying
+[15:03:33]   Mcap check 300/878: 212 qualifying
+[15:03:45]   Mcap check 400/878: 281 qualifying
+[15:03:57]   Mcap check 500/878: 347 qualifying
+[15:04:07]   Mcap check 600/878: 421 qualifying
+[15:04:16]   Mcap check 700/878: 492 qualifying
+[15:04:29]   Mcap check 800/878: 565 qualifying
+[15:04:36] Mkt Cap filter: 616 pass
+[15:04:36] Scoring complete: 40 stocks qualify (score ≥ 5)
+[15:04:36] Top 15 picks:
+[15:04:36]    1. CRAFTSMAN     Score 8/10  Vol 0.6x  Price ₹11356.0
+[15:04:36]    2. MARICO        Score 8/10  Vol 0.4x  Price ₹911.05
+[15:04:36]    3. ARVIND        Score 7/10  Vol 0.6x  Price ₹519.7
+[15:04:36]    4. THELEELA      Score 7/10  Vol 0.4x  Price ₹689.0
+[15:04:36]    5. NITINSPIN     Score 7/10  Vol 0.4x  Price ₹680.0
+[15:04:36]    6. POONAWALLA    Score 7/10  Vol 0.3x  Price ₹500.6
+[15:04:36]    7. RBA           Score 7/10  Vol 0.2x  Price ₹91.24
+[15:04:36]    8. EVEREADY      Score 6/10  Vol 3.0x  Price ₹325.8
+[15:04:36]    9. GULFOILLUB    Score 6/10  Vol 1.1x  Price ₹1150.0
+[15:04:36]   10. AEROENTER     Score 6/10  Vol 0.6x  Price ₹134.39
+[15:04:36]   11. ABCAPITAL     Score 6/10  Vol 0.6x  Price ₹410.0
+[15:04:36]   12. GLAXO         Score 6/10  Vol 0.6x  Price ₹2649.8
+[15:04:36]   13. NUVOCO        Score 6/10  Vol 0.6x  Price ₹350.35
+[15:04:36]   14. GARFIBRES     Score 6/10  Vol 0.6x  Price ₹746.1
+[15:04:36]   15. SHOPERSTOP    Score 6/10  Vol 0.6x  Price ₹372.65
+
+1 Failed download:
+['ELCIDIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=5d)')
+[15:05:42] Daily Top saved → /Users/I325211/Local_Project/Project_Up/dailyTop.xlsx  (30 dates, top gain: +19.99%)
+[15:05:42] Bottom Formation scan: 1013 candidates
+[15:05:43] Bottom Formation: 137 setups found
+[15:05:43] Consolidation scan: 1013 candidates
+[15:05:43] Consolidation: 4 setups found
+[15:05:44] Combined history saved → 2026-11-18  (Upside: 15, Bottom: 20, Consol: 4)
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:06] Project Up — daily screener starting
+[15:00:06] Universe: 2646 stocks (cache)
+[15:00:06] Downloading 2646 tickers in 7 batches…
+[15:00:06]   Batch 1/7 (400 stocks)
+[15:00:26]   Batch 2/7 (400 stocks)
+[15:00:43]   Batch 3/7 (400 stocks)
+[15:01:01]   Batch 4/7 (400 stocks)
+[15:01:22]   Batch 5/7 (400 stocks)
+[15:01:41]   Batch 6/7 (400 stocks)
+[15:01:58]   Batch 7/7 (246 stocks)
+[15:02:08] Market open — fetching live 5-min prices…
+
+3 Failed downloads:
+['BGLOBAL.NS', 'ASSAMENT.NS', 'AHLWEST.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+8 Failed downloads:
+['CLCIND.NS', 'CMICABLES.NS', 'CEREBRAINT.NS', 'EDUCOMP.NS', 'DRAGARWQ.NS', 'ELPROINTL.NS', 'ELCIDIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+['EDELWEISS.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10002 milliseconds with 0 out of 1832 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+
+2 Failed downloads:
+['IMPEXFERRO.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+['GEMAROMA.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10002 milliseconds with 0 out of 1395 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+
+5 Failed downloads:
+['KALYANI.NS', 'LASA.NS', 'LADDERUP.NS', 'NAGAFERT.NS', 'MPDL.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+2 Failed downloads:
+['RAJVIR.NS', 'RETAIL.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+6 Failed downloads:
+['SELMC.NS', 'SKIL.NS', 'SIMPLXREA.NS', 'THACKER.NS', 'SUVID-RE.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+['SWSOLAR.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10000 milliseconds with 540 out of 1891 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+
+6 Failed downloads:
+['VIRAT.NS', 'UNIVAFOODS.NS', 'WHBRADY.NS', 'ZSARACOM.NS', 'WILLAMAGOR.NS', 'VASUPRADA.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+[15:04:12] Live prices fetched for 2614 stocks
+[15:04:12] 200 EMA filter: 904 pass
+[15:04:17]   Mcap check 100/904: 70 qualifying
+[15:04:25]   Mcap check 200/904: 139 qualifying
+[15:04:31]   Mcap check 300/904: 215 qualifying
+[15:04:38]   Mcap check 400/904: 289 qualifying
+[15:04:45]   Mcap check 500/904: 350 qualifying
+[15:04:50]   Mcap check 600/904: 417 qualifying
+[15:04:55]   Mcap check 700/904: 490 qualifying
+[15:04:59]   Mcap check 800/904: 561 qualifying
+[15:05:07]   Mcap check 900/904: 628 qualifying
+[15:05:07] Mkt Cap filter: 631 pass
+[15:05:07] Scoring complete: 45 stocks qualify (score ≥ 5)
+[15:05:07] Top 15 picks:
+[15:05:07]    1. THELEELA      Score 7/10  Vol 0.8x  Price ₹695.0
+[15:05:07]    2. MWL           Score 7/10  Vol 0.7x  Price ₹42.59
+[15:05:07]    3. LENSKART      Score 7/10  Vol 0.7x  Price ₹741.5
+[15:05:07]    4. NITINSPIN     Score 7/10  Vol 0.5x  Price ₹694.0
+[15:05:07]    5. ZYDUSLIFE     Score 7/10  Vol 0.3x  Price ₹1199.6
+[15:05:07]    6. AVTNPL        Score 7/10  Vol 0.3x  Price ₹103.47
+[15:05:07]    7. ACUTAAS       Score 7/10  Vol 0.2x  Price ₹3979.2
+[15:05:07]    8. SHAILY        Score 7/10  Vol 0.2x  Price ₹3109.4
+[15:05:07]    9. MINDACORP     Score 6/10  Vol 1.6x  Price ₹750.6
+[15:05:07]   10. SHADOWFAX     Score 6/10  Vol 1.6x  Price ₹312.5
+[15:05:07]   11. BAJAJHLDNG    Score 6/10  Vol 0.8x  Price ₹11304.0
+[15:05:07]   12. POONAWALLA    Score 6/10  Vol 0.8x  Price ₹503.6
+[15:05:07]   13. KAMDHENU      Score 6/10  Vol 0.7x  Price ₹38.11
+[15:05:07]   14. AEROENTER     Score 6/10  Vol 0.6x  Price ₹136.96
+[15:05:07]   15. ABCAPITAL     Score 6/10  Vol 0.6x  Price ₹415.8
+
+1 Failed download:
+['ELCIDIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=5d)')
+[15:06:52] Daily Top saved → /Users/I325211/Local_Project/Project_Up/dailyTop.xlsx  (30 dates, top gain: +20.00%)
+[15:06:52] Bottom Formation scan: 1018 candidates
+[15:06:52] Bottom Formation: 72 setups found
+[15:06:52] Consolidation scan: 1018 candidates
+[15:06:52] Consolidation: 5 setups found
+[15:06:54] Combined history saved → 2026-11-19  (Upside: 15, Bottom: 20, Consol: 5)
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:02] Project Up — daily screener starting
+[15:00:02] Universe: 2646 stocks (cache)
+[15:00:02] Downloading 2646 tickers in 7 batches…
+[15:00:02]   Batch 1/7 (400 stocks)
+
+1 Failed download:
+['ALANKIT.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10001 milliseconds with 546 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+[15:00:24]   Batch 2/7 (400 stocks)
+[15:00:41]   Batch 3/7 (400 stocks)
+[15:00:58]   Batch 4/7 (400 stocks)
+[15:01:15]   Batch 5/7 (400 stocks)
+[15:01:31]   Batch 6/7 (400 stocks)
+[15:01:49]   Batch 7/7 (246 stocks)
+[15:01:59] Market open — fetching live 5-min prices…
+
+4 Failed downloads:
+['APOORVA.NS', 'ASTAR.NS', 'ADL.NS', 'BGLOBAL.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+8 Failed downloads:
+['ELPROINTL.NS', 'CMICABLES.NS', 'CLCIND.NS', 'ELCIDIN.NS', 'COMPINFO.NS', 'CEREBRAINT.NS', 'DRAGARWQ.NS', 'EDUCOMP.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+1 Failed download:
+['IMPEXFERRO.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+5 Failed downloads:
+['NAGAFERT.NS', 'KALYANI.NS', 'LASA.NS', 'MPDL.NS', 'MADHAV.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+2 Failed downloads:
+['RAJVIR.NS', 'POLYSPIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+6 Failed downloads:
+['SUNLOC.NS', 'SELMC.NS', 'THAKDEV.NS', 'SUVID-RE.NS', 'SKIL.NS', 'SHUKRAPHAR.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+5 Failed downloads:
+['VIRAT.NS', 'WHBRADY.NS', 'UNIVAFOODS.NS', 'VASUPRADA.NS', 'WILLAMAGOR.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+[15:03:58] Live prices fetched for 2615 stocks
+[15:03:58] 200 EMA filter: 891 pass
+[15:04:03]   Mcap check 100/891: 67 qualifying
+[15:04:05]   Mcap check 200/891: 139 qualifying
+[15:04:08]   Mcap check 300/891: 216 qualifying
+[15:04:13]   Mcap check 400/891: 288 qualifying
+[15:04:16]   Mcap check 500/891: 350 qualifying
+[15:04:19]   Mcap check 600/891: 423 qualifying
+[15:04:21]   Mcap check 700/891: 495 qualifying
+[15:04:23]   Mcap check 800/891: 571 qualifying
+[15:04:25] Mkt Cap filter: 629 pass
+[15:04:25] Scoring complete: 38 stocks qualify (score ≥ 5)
+[15:04:25] Top 15 picks:
+[15:04:25]    1. ZYDUSLIFE     Score 8/10  Vol 0.4x  Price ₹1199.9
+[15:04:25]    2. BLSE          Score 8/10  Vol 0.4x  Price ₹149.25
+[15:04:25]    3. ABCAPITAL     Score 7/10  Vol 0.7x  Price ₹420.2
+[15:04:25]    4. JSL           Score 7/10  Vol 0.4x  Price ₹736.8
+[15:04:25]    5. FDC           Score 7/10  Vol 0.3x  Price ₹378.1
+[15:04:25]    6. GULFOILLUB    Score 6/10  Vol 3.8x  Price ₹1151.6
+[15:04:25]    7. THELEELA      Score 6/10  Vol 1.1x  Price ₹699.65
+[15:04:25]    8. PNBHOUSING    Score 6/10  Vol 0.9x  Price ₹1198.5
+[15:04:25]    9. ELECON        Score 6/10  Vol 0.9x  Price ₹455.4
+[15:04:25]   10. CEATLTD       Score 6/10  Vol 0.7x  Price ₹3552.6
+[15:04:25]   11. NYKAA         Score 6/10  Vol 0.7x  Price ₹364.8
+[15:04:25]   12. SHAILY        Score 6/10  Vol 0.6x  Price ₹3138.9
+[15:04:25]   13. GLAND         Score 6/10  Vol 0.6x  Price ₹3330.3
+[15:04:25]   14. MANKIND       Score 6/10  Vol 0.6x  Price ₹2653.5
+[15:04:25]   15. SAGILITY      Score 6/10  Vol 0.6x  Price ₹45.44
+
+1 Failed download:
+['ELCIDIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=5d)')
+[15:06:13] Daily Top saved → /Users/I325211/Local_Project/Project_Up/dailyTop.xlsx  (30 dates, top gain: +20.00%)
+[15:06:13] Bottom Formation scan: 1020 candidates
+[15:06:13] Bottom Formation: 64 setups found
+[15:06:13] Consolidation scan: 1020 candidates
+[15:06:13] Consolidation: 3 setups found
+[15:06:14] Combined history saved → 2026-11-20  (Upside: 15, Bottom: 20, Consol: 3)
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:06] Project Up — daily screener starting
+[15:00:06] Universe: 2643 stocks (live NSE)
+[15:00:06] Downloading 2643 tickers in 7 batches…
+[15:00:06]   Batch 1/7 (400 stocks)
+[15:00:24]   Batch 2/7 (400 stocks)
+[15:00:39]   Batch 3/7 (400 stocks)
+[15:00:54]   Batch 4/7 (400 stocks)
+HTTP Error 404: 
+
+1 Failed download:
+['MITSU.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")')
+[15:01:10]   Batch 5/7 (400 stocks)
+
+1 Failed download:
+['NIITLTD.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10001 milliseconds with 624 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+[15:01:36]   Batch 6/7 (400 stocks)
+[15:01:52]   Batch 7/7 (243 stocks)
+[15:02:02] Market open — fetching live 5-min prices…
+
+1 Failed download:
+['ASTAR.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+4 Failed downloads:
+['BRIGHTBR.NS', 'ELCIDIN.NS', 'CURAA.NS', 'COMPEAU.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+HTTP Error 404: 
+
+4 Failed downloads:
+['MITSU.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d) (Yahoo error = "No data found, symbol may be delisted")')
+['KALYANI.NS', 'MPDL.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+['MURUDCERA.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10000 milliseconds with 606 out of 1208 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+
+1 Failed download:
+['RAJVIR.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+40 Failed downloads:
+['SUMEETINDS.NS', 'SPIC.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10003 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['SUPREMEINF.NS', 'SHK.NS', 'SHANTIGOLD.NS', 'SIMBHALS.NS', 'SFL.NS', 'SWIGGY.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 10003 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['SURYODAY.NS', 'SBIFUNDS.NS', 'SAYAJIHOTL.NS', 'SGFIN.NS', 'TAINWALCHM.NS', 'TERAI.NS', 'TATACHEM.NS', 'SYNGENE.NS', 'SHRIPISTON.NS', 'SURYALA.NS', 'SVGLOBAL.NS', 'STEELCITY.NS', 'THEMISMED.NS', 'SUTLEJTEX.NS', 'SHREEPUSHK.NS', 'SPAL.NS', 'TIRUPATIFL.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 10002 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['SUPREME.NS', 'SERVOTECH.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 10000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['SYNCOMF.NS', 'TNPL.NS', 'SUZLON.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 10001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['SBCL.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 531524 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['SSWL.NS', 'SPMLINFRA.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 531525 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['STARPAPER.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 532536 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['TOKYOPLAST.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 531560 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['SHOPERSTOP.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 531523 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['SUMMITSEC.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 532539 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['TANAA.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 531608 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['SANDUMA.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 532676 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['TANLA.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 532666 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+
+3 Failed downloads:
+['WHBRADY.NS', 'WILLAMAGOR.NS', 'UPHOT.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+[15:13:26] Live prices fetched for 2590 stocks
+[15:13:26] 200 EMA filter: 846 pass
+[15:13:58]   Mcap check 100/846: 66 qualifying
+[15:14:20]   Mcap check 200/846: 142 qualifying
+[15:14:45]   Mcap check 300/846: 216 qualifying
+$KALYANI.NS: possibly delisted; no price data found  (period=5d)
+[15:15:10]   Mcap check 400/846: 284 qualifying
+[15:15:32]   Mcap check 500/846: 353 qualifying
+[15:16:16]   Mcap check 600/846: 427 qualifying
+[15:16:42]   Mcap check 700/846: 502 qualifying
+[15:17:03]   Mcap check 800/846: 571 qualifying
+[15:17:15] Mkt Cap filter: 603 pass
+[15:17:15] Scoring complete: 32 stocks qualify (score ≥ 5)
+[15:17:15] Top 15 picks:
+[15:17:15]    1. KAMDHENU      Score 8/10  Vol 0.2x  Price ₹37.49
+[15:17:15]    2. DRREDDY       Score 8/10  Vol 0.2x  Price ₹1377.7
+[15:17:15]    3. SOMANYCERA    Score 7/10  Vol 0.6x  Price ₹555.85
+[15:17:15]    4. KAJARIACER    Score 7/10  Vol 0.5x  Price ₹1203.8
+[15:17:15]    5. SHOPERSTOP    Score 7/10  Vol 0.4x  Price ₹374.45
+[15:17:15]    6. GAIL          Score 7/10  Vol 0.3x  Price ₹186.08
+[15:17:15]    7. PRIVISCL      Score 6/10  Vol 1.3x  Price ₹3625.0
+[15:17:15]    8. MARICO        Score 6/10  Vol 0.7x  Price ₹916.65
+[15:17:15]    9. NINSYS        Score 6/10  Vol 0.7x  Price ₹970.0
+[15:17:15]   10. GOKEX         Score 6/10  Vol 0.6x  Price ₹766.45
+[15:17:15]   11. SHADOWFAX     Score 6/10  Vol 0.6x  Price ₹308.9
+[15:17:15]   12. EXIDEIND      Score 6/10  Vol 0.5x  Price ₹402.65
+[15:17:15]   13. CPPLUS        Score 6/10  Vol 0.5x  Price ₹4043.6
+[15:17:15]   14. ARVIND        Score 6/10  Vol 0.5x  Price ₹535.05
+[15:17:15]   15. PETRONET      Score 6/10  Vol 0.5x  Price ₹327.95
+
+1 Failed download:
+['ELCIDIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=5d)')
+
+1 Failed download:
+['MITSU.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=5d) (Yahoo error = "No data found, symbol may be delisted")')
+[15:19:00] Daily Top saved → /Users/I325211/Local_Project/Project_Up/dailyTop.xlsx  (30 dates, top gain: +19.92%)
+[15:19:00] Bottom Formation scan: 1018 candidates
+[15:19:00] Bottom Formation: 46 setups found
+[15:19:00] Consolidation scan: 1018 candidates
+[15:19:00] Consolidation: 4 setups found
+[15:19:01] Combined history saved → 2026-11-23  (Upside: 15, Bottom: 20, Consol: 4)
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:06] Project Up — daily screener starting
+[15:00:06] Universe: 2643 stocks (cache)
+[15:00:06] Downloading 2643 tickers in 7 batches…
+[15:00:06]   Batch 1/7 (400 stocks)
+[15:00:25]   Batch 2/7 (400 stocks)
+[15:00:38]   Batch 3/7 (400 stocks)
+[15:00:50]   Batch 4/7 (400 stocks)
+HTTP Error 404: 
+
+1 Failed download:
+['MITSU.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1y) (Yahoo error = "No data found, symbol may be delisted")')
+[15:01:04]   Batch 5/7 (400 stocks)
+[15:01:16]   Batch 6/7 (400 stocks)
+[15:01:28]   Batch 7/7 (243 stocks)
+[15:01:36] Market open — fetching live 5-min prices…
+
+1 Failed download:
+['ASTAR.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+3 Failed downloads:
+['COMPEAU.NS', 'ELCIDIN.NS', 'CURAA.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+HTTP Error 404: 
+
+3 Failed downloads:
+['MITSU.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d) (Yahoo error = "No data found, symbol may be delisted")')
+['MPDL.NS', 'KALYANI.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+1 Failed download:
+['RAJVIR.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+1 Failed download:
+['STALLION.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10001 milliseconds with 1140 out of 2085 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+
+3 Failed downloads:
+['WHBRADY.NS', 'WILLAMAGOR.NS', 'UPHOT.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+[15:03:10] Live prices fetched for 2631 stocks
+[15:03:10] 200 EMA filter: 845 pass
+[15:03:11]   Mcap check 100/845: 66 qualifying
+[15:03:12]   Mcap check 200/845: 142 qualifying
+[15:03:12]   Mcap check 300/845: 217 qualifying
+[15:03:13]   Mcap check 400/845: 286 qualifying
+[15:03:13]   Mcap check 500/845: 354 qualifying
+[15:03:14]   Mcap check 600/845: 427 qualifying
+[15:03:15]   Mcap check 700/845: 503 qualifying
+[15:03:17]   Mcap check 800/845: 572 qualifying
+[15:03:17] Mkt Cap filter: 603 pass
+[15:03:17] Scoring complete: 31 stocks qualify (score ≥ 5)
+[15:03:17] Top 15 picks:
+[15:03:17]    1. DRREDDY       Score 8/10  Vol 0.2x  Price ₹1380.1
+[15:03:17]    2. KAJARIACER    Score 7/10  Vol 0.6x  Price ₹1200.2
+[15:03:17]    3. GAIL          Score 7/10  Vol 0.4x  Price ₹185.6
+[15:03:17]    4. SHOPERSTOP    Score 7/10  Vol 0.4x  Price ₹374.0
+[15:03:17]    5. KAMDHENU      Score 7/10  Vol 0.3x  Price ₹37.34
+[15:03:17]    6. WEWORK        Score 7/10  Vol 0.3x  Price ₹690.25
+[15:03:17]    7. PRESTIGE      Score 6/10  Vol 3.0x  Price ₹1687.0
+[15:03:17]    8. PRIVISCL      Score 6/10  Vol 1.4x  Price ₹3617.1
+[15:03:17]    9. VHL           Score 6/10  Vol 0.9x  Price ₹3595.7
+[15:03:17]   10. SOMANYCERA    Score 6/10  Vol 0.7x  Price ₹555.1
+[15:03:17]   11. SHADOWFAX     Score 6/10  Vol 0.7x  Price ₹306.0
+[15:03:17]   12. ARVIND        Score 6/10  Vol 0.6x  Price ₹543.0
+[15:03:17]   13. PETRONET      Score 6/10  Vol 0.6x  Price ₹326.05
+[15:03:17]   14. TATACONSUM    Score 6/10  Vol 0.5x  Price ₹1133.0
+[15:03:17]   15. MWL           Score 6/10  Vol 0.5x  Price ₹42.8
+
+2 Failed downloads:
+['ASTAR.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10001 milliseconds with 1128 out of 1440 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['AMRUTANJAN.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10001 milliseconds with 1086 out of 1680 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+
+1 Failed download:
+['ELCIDIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=5d)')
+
+1 Failed download:
+['MITSU.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=5d) (Yahoo error = "No data found, symbol may be delisted")')
+
+1 Failed download:
+['YASHO.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10002 milliseconds with 0 out of 1585 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+[15:04:50] Daily Top saved → /Users/I325211/Local_Project/Project_Up/dailyTop.xlsx  (30 dates, top gain: +19.92%)
+[15:04:50] Bottom Formation scan: 1020 candidates
+[15:04:50] Bottom Formation: 44 setups found
+[15:04:50] Consolidation scan: 1020 candidates
+[15:04:50] Consolidation: 4 setups found
+[15:04:52] Combined history saved → 2026-11-24  (Upside: 15, Bottom: 20, Consol: 4)
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:03:14] Project Up — daily screener starting
+[15:03:14] Universe: 2643 stocks (cache)
+[15:03:14] Downloading 2643 tickers in 7 batches…
+[15:03:14]   Batch 1/7 (400 stocks)
+[15:03:41]   Batch 2/7 (400 stocks)
+[15:04:00]   Batch 3/7 (400 stocks)
+[15:04:16]   Batch 4/7 (400 stocks)
+[15:04:31]   Batch 5/7 (400 stocks)
+[15:04:47]   Batch 6/7 (400 stocks)
+[15:05:03]   Batch 7/7 (243 stocks)
+[15:05:13] Market open — fetching live 5-min prices…
+
+2 Failed downloads:
+['APOORVA.NS', 'BGLOBAL.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+5 Failed downloads:
+['ELCIDIN.NS', 'CEREBRAINT.NS', 'CMICABLES.NS', 'CLCIND.NS', 'EDUCOMP.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+2 Failed downloads:
+['HBESD.NS', 'IMPEXFERRO.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+5 Failed downloads:
+['NAGAFERT.NS', 'KALYANI.NS', 'MPDL.NS', 'NEAGI.NS', 'LASA.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+2 Failed downloads:
+['NIRAJISPAT.NS', 'RAJVIR.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+2 Failed downloads:
+['SKIL.NS', 'SELMC.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+4 Failed downloads:
+['WILLAMAGOR.NS', 'UNIVAFOODS.NS', 'VASUPRADA.NS', 'UPHOT.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+[15:07:04] Live prices fetched for 2621 stocks
+[15:07:04] 200 EMA filter: 845 pass
+[15:07:15]   Mcap check 100/845: 70 qualifying
+[15:07:28]   Mcap check 200/845: 143 qualifying
+[15:07:37]   Mcap check 300/845: 218 qualifying
+[15:07:48]   Mcap check 400/845: 285 qualifying
+[15:07:57]   Mcap check 500/845: 350 qualifying
+[15:08:04]   Mcap check 600/845: 422 qualifying
+[15:08:12]   Mcap check 700/845: 494 qualifying
+[15:08:22]   Mcap check 800/845: 563 qualifying
+[15:08:26] Mkt Cap filter: 594 pass
+[15:08:26] Scoring complete: 39 stocks qualify (score ≥ 5)
+[15:08:26] Top 15 picks:
+[15:08:26]    1. SHREECEM      Score 7/10  Vol 0.7x  Price ₹25240.0
+[15:08:26]    2. BELRISE       Score 7/10  Vol 0.5x  Price ₹241.8
+[15:08:26]    3. WELSPUNLIV    Score 7/10  Vol 0.5x  Price ₹276.47
+[15:08:26]    4. JSWCEMENT     Score 7/10  Vol 0.3x  Price ₹126.62
+[15:08:26]    5. NELCAST       Score 7/10  Vol 0.2x  Price ₹146.74
+[15:08:26]    6. SATIN         Score 7/10  Vol 0.2x  Price ₹253.52
+[15:08:26]    7. KAJARIACER    Score 6/10  Vol 1.6x  Price ₹1200.9
+[15:08:26]    8. MOTHERSON     Score 6/10  Vol 1.3x  Price ₹165.91
+[15:08:26]    9. TSFINV        Score 6/10  Vol 1.1x  Price ₹427.55
+[15:08:26]   10. JKCEMENT      Score 6/10  Vol 0.8x  Price ₹5570.0
+[15:08:26]   11. IREDA         Score 6/10  Vol 0.7x  Price ₹125.29
+[15:08:26]   12. ABCAPITAL     Score 6/10  Vol 0.7x  Price ₹420.95
+[15:08:26]   13. SHADOWFAX     Score 6/10  Vol 0.7x  Price ₹309.9
+[15:08:26]   14. PRIVISCL      Score 6/10  Vol 0.6x  Price ₹3654.3
+[15:08:26]   15. SBC           Score 6/10  Vol 0.6x  Price ₹68.43
+
+1 Failed download:
+['ELCIDIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=5d)')
+[15:10:09] Daily Top saved → /Users/I325211/Local_Project/Project_Up/dailyTop.xlsx  (30 dates, top gain: +20.00%)
+[15:10:09] Bottom Formation scan: 1025 candidates
+[15:10:09] Bottom Formation: 41 setups found
+[15:10:09] Consolidation scan: 1025 candidates
+[15:10:10] Consolidation: 5 setups found
+[15:10:11] Combined history saved → 2026-11-25  (Upside: 15, Bottom: 20, Consol: 5)
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:02:28] Project Up — daily screener starting
+[15:02:28] Universe: 2643 stocks (cache)
+[15:02:28] Downloading 2643 tickers in 7 batches…
+[15:02:28]   Batch 1/7 (400 stocks)
+[15:02:41]   Batch 2/7 (400 stocks)
+[15:02:52]   Batch 3/7 (400 stocks)
+[15:03:03]   Batch 4/7 (400 stocks)
+[15:03:13]   Batch 5/7 (400 stocks)
+[15:03:23]   Batch 6/7 (400 stocks)
+[15:03:33]   Batch 7/7 (243 stocks)
+[15:03:40] Market open — fetching live 5-min prices…
+
+3 Failed downloads:
+['ALFREDHE.NS', 'BGLOBAL.NS', 'ABMINTLLTD.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+5 Failed downloads:
+['CMICABLES.NS', 'EDUCOMP.NS', 'CEREBRAINT.NS', 'CLCIND.NS', 'ELCIDIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+2 Failed downloads:
+['IMPEXFERRO.NS', 'ICDSLTD.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+3 Failed downloads:
+['KALYANI.NS', 'NAGAFERT.NS', 'LASA.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+2 Failed downloads:
+['POLYSPIN.NS', 'RAJVIR.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+5 Failed downloads:
+['SKIL.NS', 'SIEL.NS', 'SELMC.NS', 'THACKER.NS', 'SIMPLXREA.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+4 Failed downloads:
+['UNIVAFOODS.NS', 'UMIYA-MRO.NS', 'WHBRADY.NS', 'WILLAMAGOR.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+[15:05:09] Live prices fetched for 2619 stocks
+[15:05:09] 200 EMA filter: 856 pass
+[15:05:15]   Mcap check 100/856: 69 qualifying
+[15:05:22]   Mcap check 200/856: 141 qualifying
+[15:05:30]   Mcap check 300/856: 215 qualifying
+[15:05:39]   Mcap check 400/856: 286 qualifying
+[15:05:47]   Mcap check 500/856: 352 qualifying
+[15:05:54]   Mcap check 600/856: 423 qualifying
+[15:06:00]   Mcap check 700/856: 498 qualifying
+[15:06:08]   Mcap check 800/856: 566 qualifying
+[15:06:11] Mkt Cap filter: 604 pass
+[15:06:11] Scoring complete: 28 stocks qualify (score ≥ 5)
+[15:06:11] Top 15 picks:
+[15:06:11]    1. SAGILITY      Score 8/10  Vol 0.5x  Price ₹46.66
+[15:06:11]    2. WELSPUNLIV    Score 7/10  Vol 0.6x  Price ₹279.95
+[15:06:11]    3. BELRISE       Score 7/10  Vol 0.4x  Price ₹241.11
+[15:06:11]    4. AARTIPHARM    Score 7/10  Vol 0.3x  Price ₹1022.05
+[15:06:11]    5. SWANDEF       Score 7/10  Vol 0.3x  Price ₹2821.2
+[15:06:11]    6. AFFLE         Score 7/10  Vol 0.2x  Price ₹1628.8
+[15:06:11]    7. CYIENT        Score 6/10  Vol 0.6x  Price ₹1149.4
+[15:06:11]    8. CUPID         Score 6/10  Vol 0.6x  Price ₹371.35
+[15:06:11]    9. MARATHON      Score 6/10  Vol 0.6x  Price ₹438.05
+[15:06:11]   10. DRREDDY       Score 6/10  Vol 0.5x  Price ₹1392.4
+[15:06:11]   11. AMAGI         Score 6/10  Vol 0.5x  Price ₹582.0
+[15:06:11]   12. SPORTKING     Score 6/10  Vol 0.5x  Price ₹230.25
+[15:06:11]   13. CHALET        Score 6/10  Vol 0.5x  Price ₹866.2
+[15:06:11]   14. CPPLUS        Score 6/10  Vol 0.5x  Price ₹4240.0
+[15:06:11]   15. HCG           Score 6/10  Vol 0.4x  Price ₹633.7
+
+1 Failed download:
+['ELCIDIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=5d)')
+
+1 Failed download:
+['PNC.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10001 milliseconds with 1674 out of 1723 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+
+1 Failed download:
+['WORTHPERI.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 10001 milliseconds with 0 out of 1649 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+[15:07:49] Daily Top saved → /Users/I325211/Local_Project/Project_Up/dailyTop.xlsx  (30 dates, top gain: +19.95%)
+[15:07:49] Bottom Formation scan: 1027 candidates
+[15:07:50] Bottom Formation: 45 setups found
+[15:07:50] Consolidation scan: 1027 candidates
+[15:07:50] Consolidation: 8 setups found
+[15:07:51] Combined history saved → 2026-11-26  (Upside: 15, Bottom: 20, Consol: 8)
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:06] Project Up — daily screener starting
+[15:00:06] Universe: 2643 stocks (cache)
+[15:00:06] Downloading 2643 tickers in 7 batches…
+[15:00:06]   Batch 1/7 (400 stocks)
+[15:00:24]   Batch 2/7 (400 stocks)
+[15:00:40]   Batch 3/7 (400 stocks)
+[15:00:55]   Batch 4/7 (400 stocks)
+[15:01:12]   Batch 5/7 (400 stocks)
+[15:01:29]   Batch 6/7 (400 stocks)
+[15:01:45]   Batch 7/7 (243 stocks)
+[15:01:56] Market open — fetching live 5-min prices…
+
+3 Failed downloads:
+['BGLOBAL.NS', 'BLUECHIP.NS', 'APOORVA.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+5 Failed downloads:
+['CEREBRAINT.NS', 'CMICABLES.NS', 'ELCIDIN.NS', 'CLCIND.NS', 'EDUCOMP.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+1 Failed download:
+['IMPEXFERRO.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+6 Failed downloads:
+['NEAGI.NS', 'KALYANI.NS', 'NAGAFERT.NS', 'LAL.NS', 'LAKPRE.NS', 'LASA.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+2 Failed downloads:
+['RRECL.NS', 'RAJVIR.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+4 Failed downloads:
+['SAMBANDAM.NS', 'SUNLOC.NS', 'SELMC.NS', 'SKIL.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+
+3 Failed downloads:
+['WILLAMAGOR.NS', 'UMIYA-MRO.NS', 'UNIVAFOODS.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=1d)')
+[15:03:52] Live prices fetched for 2619 stocks
+[15:03:52] 200 EMA filter: 874 pass
+[15:03:57]   Mcap check 100/874: 69 qualifying
+[15:04:01]   Mcap check 200/874: 140 qualifying
+[15:04:04]   Mcap check 300/874: 214 qualifying
+[15:04:10]   Mcap check 400/874: 287 qualifying
+[15:04:14]   Mcap check 500/874: 350 qualifying
+[15:04:17]   Mcap check 600/874: 423 qualifying
+[15:04:20]   Mcap check 700/874: 495 qualifying
+[15:04:24]   Mcap check 800/874: 563 qualifying
+[15:04:27] Mkt Cap filter: 615 pass
+[15:04:27] Scoring complete: 41 stocks qualify (score ≥ 5)
+[15:04:27] Top 15 picks:
+[15:04:27]    1. PRIVISCL      Score 8/10  Vol 0.4x  Price ₹3662.0
+[15:04:27]    2. AFFLE         Score 8/10  Vol 0.2x  Price ₹1644.8
+[15:04:27]    3. SBILIFE       Score 7/10  Vol 0.7x  Price ₹1851.8
+[15:04:27]    4. TRENT         Score 7/10  Vol 0.5x  Price ₹3281.3
+[15:04:27]    5. BELRISE       Score 7/10  Vol 0.4x  Price ₹241.56
+[15:04:27]    6. AKUMS         Score 7/10  Vol 0.3x  Price ₹747.45
+[15:04:27]    7. MARICO        Score 7/10  Vol 0.2x  Price ₹924.9
+[15:04:27]    8. SHOPERSTOP    Score 7/10  Vol 0.2x  Price ₹377.1
+[15:04:27]    9. SHARDAMOTR    Score 7/10  Vol 0.2x  Price ₹999.5
+[15:04:27]   10. BALAJITELE    Score 6/10  Vol 1.2x  Price ₹104.0
+[15:04:27]   11. INDGN         Score 6/10  Vol 0.7x  Price ₹672.0
+[15:04:27]   12. KAMDHENU      Score 6/10  Vol 0.7x  Price ₹38.1
+[15:04:27]   13. SBC           Score 6/10  Vol 0.6x  Price ₹68.12
+[15:04:27]   14. TVSHLTD       Score 6/10  Vol 0.6x  Price ₹13486.0
+[15:04:27]   15. THELEELA      Score 6/10  Vol 0.6x  Price ₹690.0
+
+1 Failed download:
+['ELCIDIN.NS']: YFPricesMissingError('possibly delisted; no price data found  (period=5d)')
+[15:06:10] Daily Top saved → /Users/I325211/Local_Project/Project_Up/dailyTop.xlsx  (30 dates, top gain: +20.00%)
+[15:06:10] Bottom Formation scan: 1029 candidates
+[15:06:10] Bottom Formation: 35 setups found
+[15:06:10] Consolidation scan: 1029 candidates
+[15:06:10] Consolidation: 11 setups found
+[15:06:12] Combined history saved → 2026-11-27  (Upside: 15, Bottom: 20, Consol: 11)

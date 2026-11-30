@@ -12,71 +12,65 @@ import datetime
 import os
 
 STOCKS = [
-    "SBC", "VENUSREM", "BLIGVS", "LAURUSLABS", "FRONTSP", "SIGMAADV", "SYRMA",
-    "RAYMOND", "KPL", "UNIVASTU", "FCL", "E2E", "AEGISLOG", "AEROFLEX", "AVALON",
-    "RADICO", "RRKABEL", "PAISALO", "OMNI", "CUPID", "FILATEX", "UNIMECH",
-    "MODISONLTD", "NINSYS", "SHILPAMED", "DEEPINDS", "YATHARTH", "RAMRAT",
-    "RATNAVEER", "ACMESOLAR", "PGIL", "MMP", "GANDHAR", "VENUSPIPES", "INDOBORAX",
-    "FREDUN", "SHIRAS", "MBAPL", "KRN", "OCCLLTD", "DIVGIITTS", "DIACABS",
-    "SHUKRAPHAR", "SBCL", "ONEPOINT", "AVL", "AXISCADES", "ASIANENE", "FINCABLES",
-    "SYNCOMF", "AZAD", "PREMIERPOL", "SANSERA", "ABDL", "NEOGEN", "IOLCP",
-    "SEDEMAC", "SAILIFE", "RBLBANK", "SANGHVIMOV", "GNA", "STALLION", "KIRLOSENG",
-    "TDPOWERSYS", "MANORAMA", "BRPL", "SUNFLAG", "CEMPRO", "JGCHEM", "PLAZACABLE",
-    "INNOVACAP", "SUVEN", "SOTL", "SUDEEPPHRM", "ATLANTAELE", "MARINE", "KRISHANA",
-    "ASTRAMICRO", "CAPLIPOINT", "KROSS", "RPEL", "QPOWER", "RATEGAIN", "YASHO",
-    "RML", "DIFFNKG", "MACPOWER", "ASKAUTOLTD", "VISHNU", "JAYKAY", "TEGA",
-    "SCHNEIDER", "RACLGEAR", "PAR", "PAYTM", "LODHA", "PARAGMILK", "DEEDEV",
-    "BELRISE", "PRECWIRE", "GHVINFRA", "AGI", "VISL", "JASH", "ACE", "CENTUM",
-    "VMART", "ARTEMISMED", "INDOMIM", "ADVAIT", "MANINDS", "SUDARSCHEM", "CORDELIA",
-    "KRONOX", "ALUFLUOR", "GANESHBE", "MITSU", "KISSHT", "MANALIPETC", "CEIGALL",
-    "SOMANYCERA", "POWERICA", "EBGNG", "ADOR", "ALICON", "ATHERENERG", "JNKINDIA",
-    "SGFIN", "PRITIKAUTO", "TORNTPHARM", "TI", "TALBROAUTO", "EMUDHRA", "AEQUS",
-    "VIMTALABS", "GOKULAGRO", "ROSSTECH", "PITTIENG", "RUBICON", "THEJO", "SMLMAH",
-    "SEJALLTD", "SUNDRMFAST", "SENORES", "GOODLUCK", "CGCL", "VIDHIING", "MINDACORP",
-    "TAALTECH", "APCOTEXIND", "SIGNPOST", "PRASOLCHEM", "JAYBARMARU", "CHEMCON",
-    "ABCAPITAL", "IIFLCAPS", "MENONBE", "UNIVCABLES", "PRIVISCL", "SUPRIYA",
-    "EMMVEE", "PARADEEP", "BALAMINES", "SKIPPER", "SHADOWFAX", "SAKAR", "INDOCO",
-    "DYCL", "CYIENTDLM", "DLTNCBL", "ENTERO", "GVPIL", "EMIL", "BALUFORGE",
-    "AKUMS", "GEE", "LOTUSDEV", "TEMBO", "MILKYMIST", "EPACKPEB", "NITINSPIN",
-    "MAYURUNIQ", "MANBA", "HBLENGINE", "WPIL", "SHAILY", "MGEL", "TIMETECHNO",
-    "ONWARDTEC", "ALKALI", "CPPLUS", "GGAUTO", "SHYAMMETL", "SAGILITY", "BANSALWIRE",
-    "TATVA", "RAJRATAN", "ZFSTEERING", "HAPPYFORGE", "GREAVESCOT", "MUFIN", "ZENTEC",
-    "POCL", "NIBE", "NOVELIX", "RITESHIN", "ADFFOODS", "GMBREW", "CHOICEIN",
-    "SONACOMS", "BEPL", "MPSLTD", "RELTD", "KSHINTL", "TINNARUBR", "PDSL",
-    "SOLARA", "RPGLIFE", "AETHER", "ARCHIDPLY", "SGMART", "SHARDAMOTR", "EMCURE",
-    "SAATVIKGL", "IDEAFORGE", "ACUTAAS", "POLYPLEX", "UNICHEMLAB", "ANANTRAJ",
-    "PURPLEFIN", "NGLFINE", "JYOCNC", "AVTNPL", "FAIRCHEMOR", "FINEORG", "VIDYAWIRES",
-    "RAIN", "PARAS", "CLEAN", "GOACARBON", "NGIL", "AMAL", "V2RETAIL", "PRIMO",
-    "BLEL", "CMPDI", "HSCL", "HIGHENE", "GESHIP", "AARTISURF", "EIEL", "KMEW",
-    "KSB", "KUSUMGAR", "AUROLAB", "ALKYLAMINE", "FORTIS", "DAAWAT", "BAJAJCON",
-    "EXPLEOSOL", "VARROC", "TRUALT", "NSE", "BLUESTONE", "KIMS", "SETL",
-    "PAUSHAKLTD", "PCBL", "MCCHRLS-B", "POWERMECH", "AJANTPHARM", "HEROMOTOCO",
-    "BBOX", "ENDURANCE", "SANGAMIND", "RKFORGE", "ISGEC", "UNIPARTS", "NOCIL",
-    "DHOOTTRANS", "JAGSNPHARM", "GPTHEALTH", "HONASA", "CGPOWER", "STYLAMIND",
-    "AVANTEL", "A1L", "DEEPAKFERT", "EQUITASBNK", "SHRIPISTON", "PRICOLLTD",
-    "SHALPAINTS", "SIKA", "GTV", "HMAAGRO", "TARIL", "GVT&D", "SENCO", "CMRGREEN",
-    "THERMAX", "LXCHEM", "ARVSMART", "GALAXYSURF", "NAUKRI", "PINELABS", "OXYGENTAPH",
-    "CORONA", "CARRARO", "INDOAMIN", "GUJTHEM", "ROTO", "TECHNOE", "THOMASCOTT",
-    "AARTIIND", "CENTENKA", "MOTHERSON", "KIRLPNU", "TIPSMUSIC", "SANDHAR",
-    "LASERPOWER", "PARKHOSPS", "INTERARCH", "ASTEC", "SFL", "GUJALKALI", "NDRAUTO",
-    "GABRIEL", "EXICOM", "NELCAST", "PYRAMID", "INDIGOPNTS", "SHRJAGP", "XTGLOBAL",
-    "BHARATSE", "AFIL", "IGARASHI", "SUREST", "SHAKTIPUMP", "VINATIORGA", "GOPAL",
-    "TITANBIO", "SIGACHI", "DATAMATICS", "ATULAUTO", "LORDSCHLO", "GAEL", "KEI",
-    "LUMINO", "KERNEX", "VGUARD", "DIAMONDYD", "KFINTECH", "DCMSRIND", "TRANSRAILL",
-    "BLUECLOUDS", "VAML", "ANUHPHR", "GREENLAM", "SHIPROCKET", "KNACK", "THYROCARE",
-    "MBEL", "NMDC", "NESCO", "CPL", "PRINCEPIPE", "PACEDIGITK", "AVANTIFEED",
-    "BLUEJET", "EMSLIMITED", "HIKAL", "FABTECH", "AARON", "DPWIRES", "BALKRISIND",
-    "SUNDRMBRAK", "CAMS", "PGEL", "ALLDIGI", "IFBAGRO", "MARSONS", "ASTERDM",
-    "EPIGRAL", "MAXHEALTH", "REFEX", "TATACOMM", "SBIFUNDS", "ORIENTTECH", "BETA",
-    "GKENERGY", "RAINBOW", "GODAVARIB", "BAJAJHCARE", "CONCOR", "COHANCE",
-    "WALCHANNAG", "ERIS", "BAJEL", "MAPMYINDIA", "VIKRAN", "SPARC", "SWIGGY",
-    "ROSSARI", "GULPOLY", "POPVEH", "IPL", "NAVKARCORP", "ELECON", "MODINSULAT",
-    "OSWALPUMPS", "CIEINDIA", "GLOBUSSPR", "TTML", "CEWATER", "GOLDIAM", "CRSTCHM",
-    "DCXINDIA", "VISTARAMAR", "VINYLINDIA", "WAAREERTL", "PSPPROJECT", "DSSL",
-    "GRAVITA", "SCODATUBES", "AURIONPRO", "ORIBEVER", "BIGBLOC", "BHARATRAS",
-    "CAMLINFINE", "MEIL", "WEL", "INOXGREEN", "DANUBE", "HGINFRA", "SWSOLAR",
-    "WAAREEENER", "SHARDACROP", "PPAP", "SERVOTECH", "SKMEGGPROD", "INDIAGLYCO",
-    "PAVNAIND", "NACLIND", "RMC", "KALIND",
+    "AARON", "ACMESOLAR", "ACUITAS", "ACUTAAS", "AETHER", "AFIL",
+    "AGI", "AKUMS", "ALICON", "ALLDIGI", "ALKALI", "ALKYLAMINE", "ALUFLUOR", "AMAL",
+    "ANANTRAJ", "ANUHPHR", "APCOTEXIND", "ARVSMART", "ASIANENE", "ASTEC", "ASTRAMICRO",
+    "ATULAUTO", "ATLANTAELE", "AURIONPRO", "AUROLAB", "AVALON", "AVANTEL", "AVANTIFEED",
+    "AVTNPL", "AXISCADES", "AZAD", "ABDL", "ABCAPITAL", "A1L",
+    "BALAMINES", "BALKRISIND", "BANSALWIRE", "BALUFORGE", "BELRISE", "BEPL", "BETA",
+    "BIGBLOC", "BHARATRAS", "BHARATSE", "BLEL", "BLUECLOUDS", "BLUESTONE", "BLUEJET",
+    "BBOX", "BOROLTD", "BRPL", "BROOKS",
+    "CAMLINFINE", "CAMS", "CAPLIPOINT", "CARRARO", "CEIGALL", "CEMPRO", "CENTENKA",
+    "CEWATER", "CGCL", "CGPOWER", "CHEMCON", "CHOICEIN", "CIEINDIA", "CLEAN", "CMRGREEN",
+    "COHANCE", "CONCOR", "CORDELIA", "CORONA", "CPPLUS", "CPL", "CRSTCHM", "CYIENTDLM",
+    "DAAWAT", "DATAMATICS", "DCMSRIND", "DCXINDIA", "DEEPAKFERT", "DEEPINDS", "DEEDEV",
+    "DHOOTTRANS", "DIAMONDYD", "DIACABS", "DIFFNKG", "DIVGIITTS", "DLTNCBL", "DSSL", "DYCL",
+    "E2E", "EBGNG", "EIEL", "ELECON", "EMCURE", "EMSLIMITED", "EMMVEE", "EMIL", "EMUDHRA",
+    "ENDURANCE", "ENTERO", "EPIGRAL", "EPACKPEB", "EQUITASBNK", "ERIS", "EXICOM", "EXPLEOSOL",
+    "FABTECH", "FAIRCHEMOR", "FCL", "FILATEX", "FINCABLES", "FINEORG", "FORTIS", "FREDUN", "FRONTSP",
+    "GABRIEL", "GAEL", "GALAXYSURF", "GANDHAR", "GANESHBE", "GEE", "GGAUTO", "GHVINFRA",
+    "GKENERGY", "GLOBUSSPR", "GMBREW", "GNA", "GOACARBON", "GODAVARIB", "GOPAL", "GOODLUCK",
+    "GOKULAGRO", "GPTHEALTH", "GRAVITA", "GREENLAM", "GREAVESCOT", "GULPOLY", "GUJTHEM",
+    "GVT&D", "GVPIL",
+    "HAPPYFORGE", "HBLENGINE", "HEROMOTOCO", "HIGHENE", "HIKAL", "HMAAGRO", "HONASA", "HSCL",
+    "IGARASHI", "IDEAFORGE", "IFBAGRO", "IIFLCAPS", "INDIGOPNTS", "INDOCO", "INDOBORAX",
+    "INDOAMIN", "INOXGREEN", "INNOVACAP", "INTERARCH", "INDIAGLYCO", "IPL", "ISGEC", "IOLCP",
+    "JAYKAY", "JAGSNPHARM", "JASH", "JAYBARMARU", "JGCHEM", "JNKINDIA", "JYOCNC",
+    "KALIND", "KEI", "KERNEX", "KPL", "KFINTECH", "KRN", "KRISHANA", "KROSS", "KSHINTL", "KSB", "KUSUMGAR",
+    "LASERPOWER", "LAURUSLABS", "LXCHEM", "LOTUSDEV", "LORDSCHLO", "LUMINO",
+    "MACPOWER", "MANBA", "MANALIPETC", "MANINDS", "MARINE", "MARSONS", "MAYURUNIQ", "MBEL",
+    "MBAPL", "MCCHRLS-B", "MEIL", "MENONBE", "MGEL", "MILKYMIST", "MINDACORP", "MITSU",
+    "MMP", "MODINSULAT", "MODISONLTD", "MOTHERSON", "MUFIN",
+    "NACLIND", "NAUKRI", "NAVKARCORP", "NEOGEN", "NELCAST", "NESCO", "NGIL", "NGLFINE",
+    "NIBE", "NINSYS", "NITINSPIN", "NMDC", "NOCIL", "NOVELIX", "NSE",
+    "OCCLLTD", "OMNI", "ONWARDTEC", "ORIBEVER", "ORIENTTECH", "OSWALPUMPS", "OXYGENTAPH",
+    "PACEDIGITK", "PAR", "PARAGMILK", "PARADEEP", "PARAS", "PARKHOSPS", "PAISALO",
+    "PAUSHAKLTD", "PAYTM", "PAVNAIND", "PCBL", "PGEL", "PGIL", "PINELABS", "PITTIENG",
+    "PLAZACABLE", "POCL", "POLYPLEX", "POPVEH", "POWERMECH", "POWERICA", "PPAP",
+    "PRASOLCHEM", "PRECWIRE", "PREMIERPOL", "PRINCEPIPE", "PRICOLLTD", "PRIVISCL",
+    "PRITIKAUTO", "PSPPROJECT", "PURPLEFIN", "PYRAMID",
+    "QPOWER",
+    "RADICO", "RAIN", "RAINBOW", "RAJRATAN", "RAMRAT", "RATNAVEER", "RBLBANK", "REFEX",
+    "RELTD", "RITESHIN", "RKFORGE", "RML", "RMC", "RPEL", "RPGLIFE", "ROTO", "ROSSARI",
+    "ROSSTECH", "RRKABEL", "RUBICON",
+    "SAKAR", "SAILIFE", "SAATVIKGL", "SAGILITY", "SANGAMIND", "SANDHAR", "SANGHVIMOV",
+    "SANSERA", "SBC", "SBCL", "SBIFUNDS", "SCODATUBES", "SCHNEIDER", "SEDEMAC", "SEJALLTD",
+    "SENCO", "SENORES", "SERVOTECH", "SETL", "SFL", "SHADOWFAX", "SHALPAINTS", "SHAILY",
+    "SHAKTIPUMP", "SHARDAMOTR", "SHARDACROP", "SHILPAMED", "SHIPROCKET", "SHIRAS",
+    "SHRIPISTON", "SHRJAGP", "SIGACHI", "SIGMAADV", "SIGNPOST", "SIKA", "SKIPPER",
+    "SKMEGGPROD", "SMLMAH", "SOLARA", "SOMANYCERA", "SONACOMS", "SOTL", "SPARC",
+    "STALLION", "SUDEEPPHRM", "SUDARSCHEM", "SUNDRMFAST", "SUNDRMBRAK", "SUNFLAG",
+    "SUPRIYA", "SUREST", "SUVEN", "SWIGGY", "SWSOLAR", "SYNCOMF", "SYRMA",
+    "TAALTECH", "TALBROAUTO", "TARIL", "TATVA", "TATACOMM", "TDPOWERSYS", "TEGA", "TEMBO",
+    "THERMAX", "THEJO", "THOMASCOTT", "THYROCARE", "TI", "TINNARUBR", "TIPSMUSIC",
+    "TITANBIO", "TTML", "TRANSRAILL", "TRUALT", "TVSSRICHAK",
+    "UNICHEMLAB", "UNIVCABLES", "UNIVASTU", "UNIPARTS",
+    "VAML", "VARROC", "VENUSPIPES", "VENUSREM", "VIDYAWIRES", "VGUARD", "VIDHIING",
+    "VIKRAN", "VINATIORGA", "VISL", "VISTARAMAR", "VIMTALABS", "VMART", "V2RETAIL", "VINYLINDIA",
+    "WAAREERTL", "WALCHANNAG", "WAAREEENER", "WPIL", "WEL",
+    "XTGLOBAL",
+    "YASHO", "YATHARTH",
+    "ZENTEC", "ZFSTEERING",
 ]
 
 PE_LIMIT      = 40
@@ -128,19 +122,48 @@ def fetch_fundamentals(symbol: str):
         g1 = round((y1 - y2) / abs(y2) * 100, 1) if y2 != 0 else None
         g2 = round((y2 - y3) / abs(y3) * 100, 1) if y3 != 0 else None
 
+        # 200 EMA + 1Y/2Y/3M returns — download 2y history
+        vs_ema200 = ret_1y = ret_2y = ret_3m = None
+        try:
+            hist = tkr.history(period="2y")
+            if hist is not None and len(hist) >= 50:
+                close = hist["Close"]
+                ema200 = close.ewm(span=200, adjust=False).mean().iloc[-1]
+                cur    = close.iloc[-1]
+                if ema200 and cur:
+                    vs_ema200 = round((cur - ema200) / ema200 * 100, 1)
+                # 3M return: price ~63 trading days ago
+                if len(close) >= 63:
+                    p3m = close.iloc[-63]
+                    ret_3m = round((cur - p3m) / p3m * 100, 1) if p3m else None
+                # 1Y return: price ~252 trading days ago
+                if len(close) >= 252:
+                    p1y = close.iloc[-252]
+                    ret_1y = round((cur - p1y) / p1y * 100, 1) if p1y else None
+                # 2Y return: price ~504 trading days ago (or earliest available)
+                idx_2y = max(0, len(close) - 504)
+                p2y = close.iloc[idx_2y]
+                ret_2y = round((cur - p2y) / p2y * 100, 1) if p2y else None
+        except Exception:
+            pass
+
         return {
-            "symbol":  symbol,
-            "name":    name,
-            "sector":  sector,
-            "price":   round(price, 2) if price else None,
-            "pe":      round(pe, 1)    if pe    else None,
-            "mcap_cr": round(mcap / 1e7, 1) if mcap else None,
+            "symbol":    symbol,
+            "name":      name,
+            "sector":    sector,
+            "price":     round(price, 2) if price else None,
+            "pe":        round(pe, 1)    if pe    else None,
+            "mcap_cr":   round(mcap / 1e7, 1) if mcap else None,
             "y1": round(y1, 2),
             "y2": round(y2, 2),
             "y3": round(y3, 2),
             "y4": round(y4, 2) if y4 is not None else None,
-            "g1": g1,   # Y2→Y1 growth %
-            "g2": g2,   # Y3→Y2 growth %
+            "g1": g1,        # Y2→Y1 growth %
+            "g2": g2,        # Y3→Y2 growth %
+            "vs_ema200": vs_ema200,
+            "ret_1y":    ret_1y,
+            "ret_2y":    ret_2y,
+            "ret_3m":    ret_3m,
         }
 
     except Exception:
@@ -185,7 +208,8 @@ def write_excel(filtered: list, all_results: list, not_found: list, path: str):
     HEADERS = [
         "Symbol", "Company Name", "Sector", "Price (₹)", "PE Ratio",
         "Net Profit Y1 (Cr)", "Net Profit Y2 (Cr)", "Net Profit Y3 (Cr)", "Net Profit Y4 (Cr)",
-        "Growth Y2→Y1 %", "Growth Y3→Y2 %", "Mkt Cap (Cr)",
+        "Growth Y2→Y1 %", "Growth Y3→Y2 %", "vs 200 EMA %",
+        "1Y Return %", "2Y Return %", "3M Return %", "Mkt Cap (Cr)",
         "PE < 40", "Profit Growing",
     ]
 
@@ -208,7 +232,8 @@ def write_excel(filtered: list, all_results: list, not_found: list, path: str):
                 d["symbol"], d["name"], d["sector"],
                 d["price"], d["pe"],
                 d["y1"], d["y2"], d["y3"], d["y4"],
-                d["g1"], d["g2"], d["mcap_cr"],
+                d["g1"], d["g2"], d.get("vs_ema200"),
+                d.get("ret_1y"), d.get("ret_2y"), d.get("ret_3m"), d["mcap_cr"],
                 "✅" if pe_pass else "❌",
                 "✅" if profit_pass else "❌",
             ]
@@ -217,13 +242,13 @@ def write_excel(filtered: list, all_results: list, not_found: list, path: str):
                 cell = ws.cell(row=ri, column=ci)
                 align = "left" if ci in (1, 2, 3) else "center"
 
-                # Growth % — green/red tint
-                if ci in (10, 11) and isinstance(val, (int, float)):
+                # Columns 10-15: %, EMA, 1Y, 2Y, 3M — green/red tint
+                if ci in (10, 11, 12, 13, 14, 15) and isinstance(val, (int, float)):
                     bg = "DCFCE7" if val > 0 else "FEE2E2"
                 # Pass/fail columns
-                elif ci == 13:
+                elif ci == 17:
                     bg = "DCFCE7" if val == "✅" else "FEE2E2"
-                elif ci == 14:
+                elif ci == 18:
                     bg = "DCFCE7" if val == "✅" else "FEE2E2"
                 else:
                     bg = row_bg
@@ -236,13 +261,13 @@ def write_excel(filtered: list, all_results: list, not_found: list, path: str):
                     cell.number_format = "#,##0.00"
                 elif ci == 5 and val is not None:
                     cell.number_format = "0.0"
-                elif ci in (6, 7, 8, 9, 12) and val is not None:
+                elif ci in (6, 7, 8, 9, 16) and val is not None:
                     cell.number_format = "#,##0.00"
-                elif ci in (10, 11) and val is not None:
+                elif ci in (10, 11, 12, 13, 14, 15) and val is not None:
                     cell.number_format = "0.0"
 
         # Auto-fit columns
-        col_widths = [10, 32, 22, 11, 10, 16, 16, 16, 16, 14, 14, 14, 10, 14]
+        col_widths = [10, 32, 22, 11, 10, 16, 16, 16, 16, 14, 14, 13, 12, 12, 12, 14, 10, 14]
         for ci, w in enumerate(col_widths, 1):
             from openpyxl.utils import get_column_letter
             ws.column_dimensions[get_column_letter(ci)].width = w

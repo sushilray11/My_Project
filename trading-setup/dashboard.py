@@ -908,7 +908,7 @@ def build_chart(df, trades_df, ticker, interval, stop_pct, target_pct):
             y0, y1 = min(ep, sl_p), max(ep, sl_p)
             fig.add_trace(go.Scatter(
                 x=[ex, xx, xx, ex, ex], y=[y0, y0, y1, y1, y0],
-                fill="toself", fillcolor="rgba(239,83,80,0.12)",
+                fill="toself", fillcolor="rgba(239,83,80,0.07)",
                 line=dict(width=0), showlegend=False, hoverinfo="skip",
             ), row=1, col=1)
 
@@ -917,7 +917,7 @@ def build_chart(df, trades_df, ticker, interval, stop_pct, target_pct):
                 y0, y1 = min(ep, tp_p), max(ep, tp_p)
                 fig.add_trace(go.Scatter(
                     x=[ex, xx, xx, ex, ex], y=[y0, y0, y1, y1, y0],
-                    fill="toself", fillcolor="rgba(34,197,94,0.09)",
+                    fill="toself", fillcolor="rgba(34,197,94,0.06)",
                     line=dict(width=0), showlegend=False, hoverinfo="skip",
                 ), row=1, col=1)
 
@@ -1014,23 +1014,17 @@ def build_chart(df, trades_df, ticker, interval, stop_pct, target_pct):
 
         # 6c. Exit markers + P&L labels (alternating top/bottom to avoid overlap)
         sorted_t = trades_df.sort_values("exit_time").reset_index(drop=True)
-        last_x, flip = None, False
         for _, t in sorted_t.iterrows():
             is_win = t["pnl_%"] > 0
             clr    = "#22c55e" if is_win else "#ef5350"
             sym    = "circle" if is_win else "x"
             ex     = _tx(t["exit_time"])
-            flip   = (not flip) if ex == last_x else False
-            last_x = ex
             label  = f"{t['pnl_%']:+.1f}%"
             fig.add_trace(go.Scatter(
                 x=[ex], y=[t["exit"]],
-                mode="markers+text",
-                marker=dict(symbol=sym, size=12, color=clr,
-                            line=dict(color="white", width=1.5)),
-                text=[label],
-                textposition="bottom center" if flip else "top center",
-                textfont=dict(size=9, color=clr),
+                mode="markers",
+                marker=dict(symbol=sym, size=10, color=clr,
+                            line=dict(color="white", width=1.2)),
                 showlegend=False,
                 hovertemplate=(f"{t['side']}  Exit @ ₹{t['exit']:.2f}<br>"
                                f"P&L: {label}  [{t['reason']}]<extra></extra>"),
@@ -1062,14 +1056,12 @@ def build_chart(df, trades_df, ticker, interval, stop_pct, target_pct):
             bt = buy_rows["sig_type"].tolist() if sig_col else ["B"] * len(buy_rows)
             fig.add_trace(go.Scatter(
                 x=bx, y=list(by),
-                mode="markers+text",
-                marker=dict(symbol="triangle-up", size=11, color="rgba(38,166,154,0.85)",
+                mode="markers",
+                marker=dict(symbol="triangle-up", size=10, color="rgba(38,166,154,0.85)",
                             line=dict(color="#1a8f87", width=1)),
-                text=bt,
-                textposition="bottom center",
-                textfont=dict(size=8, color="#26a69a"),
                 name="Buy Signal", showlegend=True,
                 hovertemplate="BUY [%{text}] @ ₹%{customdata:.2f}<extra></extra>",
+                text=bt,
                 customdata=list(buy_rows["close"]),
             ), row=1, col=1)
         if not sell_rows.empty:
@@ -1078,14 +1070,12 @@ def build_chart(df, trades_df, ticker, interval, stop_pct, target_pct):
             st = sell_rows["sig_type"].tolist() if sig_col else ["S"] * len(sell_rows)
             fig.add_trace(go.Scatter(
                 x=sx, y=list(sy),
-                mode="markers+text",
-                marker=dict(symbol="triangle-down", size=11, color="rgba(239,83,80,0.85)",
+                mode="markers",
+                marker=dict(symbol="triangle-down", size=10, color="rgba(239,83,80,0.85)",
                             line=dict(color="#c62828", width=1)),
-                text=st,
-                textposition="top center",
-                textfont=dict(size=8, color="#ef5350"),
                 name="Sell Signal", showlegend=True,
                 hovertemplate="SELL [%{text}] @ ₹%{customdata:.2f}<extra></extra>",
+                text=st,
                 customdata=list(sell_rows["close"]),
             ), row=1, col=1)
 
@@ -1158,17 +1148,25 @@ def build_chart(df, trades_df, ticker, interval, stop_pct, target_pct):
             font=dict(size=11),
         ),
         xaxis_rangeslider_visible=False,
+        dragmode="pan",
         hovermode="x unified",
         hoverlabel=dict(bgcolor="#1e293b", bordercolor="#334155",
                         font=dict(color="#e2e8f0", size=11)),
         margin=dict(l=10, r=60, t=60, b=10),
+        xaxis=dict(
+            # Default view: show last N candles so they're readable; pan left to see older data
+            range=[
+                x_vals[max(0, len(x_vals) - {"1mo": 24, "1wk": 52, "1d": 90}.get(interval, 120))],
+                x_vals[-1],
+            ],
+        ),
         xaxis4=dict(
             rangeselector=dict(
                 buttons=[
-                    dict(count=1,  label="1D",  step="day",   stepmode="backward"),
-                    dict(count=5,  label="5D",  step="day",   stepmode="backward"),
-                    dict(count=10, label="10D", step="day",   stepmode="backward"),
                     dict(count=1,  label="1M",  step="month", stepmode="backward"),
+                    dict(count=3,  label="3M",  step="month", stepmode="backward"),
+                    dict(count=6,  label="6M",  step="month", stepmode="backward"),
+                    dict(count=1,  label="1Y",  step="year",  stepmode="backward"),
                     dict(step="all", label="All"),
                 ],
                 bgcolor="#1e293b", activecolor="#3b82f6",
@@ -1308,9 +1306,24 @@ def get_live_signal(df, interval="1h"):
 if "chart_ticker_override" in st.session_state:
     ticker = st.session_state.pop("chart_ticker_override")
 
+# yfinance intraday period limits
+_MAX_DAYS   = {"15m": 60, "1h": 730, "1d": 1825, "1wk": 1825, "1mo": 1825}
+_PERIOD_DAYS = {"7d": 7, "60d": 60, "6mo": 180, "1y": 365, "2y": 730, "5y": 1825}
+_PERIOD_CAP  = {"15m": "60d", "1h": "2y"}
+
+fetch_period = period
+if interval in _PERIOD_CAP and period in _PERIOD_DAYS:
+    if _PERIOD_DAYS[period] > _MAX_DAYS.get(interval, 1825):
+        fetch_period = _PERIOD_CAP[interval]
+        st.warning(
+            f"⚠️ **{interval}** data is only available for the last "
+            f"{'60 days' if interval == '15m' else '2 years'}. "
+            f"Showing **{fetch_period}** instead of **{period}**."
+        )
+
 if run or "df" not in st.session_state or ticker != st.session_state.get("ticker") or interval != st.session_state.get("interval") or period != st.session_state.get("period"):
     with st.spinner(f"Fetching {ticker} data..."):
-        df = fetch_and_process(ticker, interval, period, vol_mult)
+        df = fetch_and_process(ticker, interval, fetch_period, vol_mult)
 
     if df is None or df.empty:
         st.error(f"Could not fetch data for **{ticker}**. The ticker may be delisted, unavailable on yfinance, or misspelled. Try adding **.NS** (NSE) or **.BO** (BSE).")
@@ -1768,6 +1781,7 @@ if page == "📊  Chart & Backtest":
     st.plotly_chart(
         build_chart(df, trades_df, cur_tick, cur_int, stop_pct, target_pct),
         use_container_width=True,
+        config={"scrollZoom": True},
     )
 
     # ── Trade table ───────────────────────────────────────────────────────────

@@ -23,23 +23,28 @@ def _nse_market_open():
 
 def _fetch_live_prices(tickers, batch_size=400):
     """Download latest 5-min bar for each ticker; return {sym_ns: price}."""
-    import yfinance as yf
+    import yfinance as yf, time as _time
     result = {}
     try:
         for i in range(0, len(tickers), batch_size):
             batch = tickers[i:i+batch_size]
-            try:
-                data = yf.download(batch, period="1d", interval="5m",
-                                   auto_adjust=True, progress=False, prepost=False, threads=True)
-                if data.empty:
-                    continue
-                close_df = data["Close"] if isinstance(data.columns, pd.MultiIndex) else data[["Close"]]
-                for col in close_df.columns:
-                    s = close_df[col].dropna()
-                    if not s.empty:
-                        result[str(col)] = float(s.iloc[-1])
-            except Exception:
-                pass
+            for attempt in range(2):  # retry once on empty/error
+                try:
+                    data = yf.download(batch, period="1d", interval="5m",
+                                       auto_adjust=True, progress=False, prepost=False, threads=True)
+                    if data.empty:
+                        if attempt == 0:
+                            _time.sleep(3)
+                        continue
+                    close_df = data["Close"] if isinstance(data.columns, pd.MultiIndex) else data[["Close"]]
+                    for col in close_df.columns:
+                        s = close_df[col].dropna()
+                        if not s.empty:
+                            result[str(col)] = float(s.iloc[-1])
+                    break  # success
+                except Exception:
+                    if attempt == 0:
+                        _time.sleep(3)
     except Exception:
         pass
     return result
@@ -297,33 +302,56 @@ def _save_history(rows, top_n=15, keep_days=60, prefix="", sort_cols=None):
     _write_formatted_excel(HIST_PATH, all_sheets, streak_stocks=streak_stocks)
     _log(f"Saved {len(df_new)} rows to history.xlsx (sheet: {today}, prefix='{prefix}', {len(sheets_this)} dates stored)")
 
-def _save_daily_top(all_close, names, top_n=30, keep_days=30, live_prices=None):
-    live_prices = live_prices or {}
+def _save_daily_top(symbols, names, top_n=50, keep_days=30):
+    """Download 5-day price history for ALL NSE symbols and save top daily movers.
+    Uses a dedicated short download so coverage isn't limited by the 1Y screener data,
+    and correctly captures upper-circuit stocks that have no intraday 5-min bars.
+    """
+    import yfinance as yf
+
     today = datetime.date.today()
     while today.weekday() >= 5:
         today -= datetime.timedelta(days=1)
     date_str = str(today)
 
+    tickers = [f"{s}.NS" for s in symbols]
+    BATCH = 400
     rows = []
-    for sym_ns, c in all_close.items():
-        if len(c) < 2:
-            continue
-        if sym_ns in live_prices:
-            price = live_prices[sym_ns]
-            prev  = c[-1]   # today live vs yesterday close
-        else:
-            price = c[-1]
-            prev  = c[-2]   # yesterday close vs day before
-        if prev <= 0 or price < 10:
-            continue
-        chg_pct = round((price - prev) / prev * 100, 2)
-        # Skip data artefacts: yfinance dropna() can skip circuit-hit days,
-        # making c[-2] several sessions old and inflating the % change.
-        # India's standard daily circuit limit is ±20%.
-        if abs(chg_pct) > 20:
-            continue
-        sym = sym_ns.replace(".NS", "")
-        rows.append({"Stock": sym, "Change %": chg_pct, "Price (₹)": round(price, 2)})
+
+    for i in range(0, len(tickers), BATCH):
+        batch = tickers[i:i+BATCH]
+        try:
+            dh = yf.download(batch, period="5d", auto_adjust=True, progress=False, threads=True)
+            if dh.empty:
+                continue
+            if isinstance(dh.columns, pd.MultiIndex):
+                try:
+                    close_df = dh["Close"]
+                except KeyError:
+                    continue
+            else:
+                close_df = dh
+            if isinstance(close_df, pd.Series):
+                close_df = close_df.to_frame(name=batch[0])
+
+            for sym_ns in batch:
+                if sym_ns not in close_df.columns:
+                    continue
+                s = close_df[sym_ns].dropna()
+                if len(s) < 2:
+                    continue
+                price = float(s.iloc[-1])
+                prev  = float(s.iloc[-2])
+                if prev <= 0 or price < 1:
+                    continue
+                chg_pct = round((price - prev) / prev * 100, 2)
+                # 40% cap filters genuine data artefacts while allowing multi-day circuits
+                if abs(chg_pct) > 40:
+                    continue
+                sym = sym_ns.replace(".NS", "")
+                rows.append({"Stock": sym, "Change %": chg_pct, "Price (₹)": round(price, 2)})
+        except Exception as e:
+            _log(f"Daily top batch {i // BATCH + 1} error: {e}")
 
     if not rows:
         _log("Daily Top: no data to save")
@@ -335,7 +363,6 @@ def _save_daily_top(all_close, names, top_n=30, keep_days=30, live_prices=None):
                 .reset_index(drop=True))
     df_today.index += 1
 
-    # Load existing sheets, add today's, keep last keep_days
     existing = {}
     if os.path.exists(DAILY_TOP_PATH):
         try:
@@ -346,13 +373,12 @@ def _save_daily_top(all_close, names, top_n=30, keep_days=30, live_prices=None):
             pass
 
     existing[date_str] = df_today
-
-    # Keep only the most recent keep_days sheets (sorted by date)
     sorted_dates = sorted(existing.keys())[-keep_days:]
     sheets_to_save = {d: existing[d] for d in sorted_dates}
 
     _write_formatted_excel(DAILY_TOP_PATH, sheets_to_save)
-    _log(f"Daily Top saved → {DAILY_TOP_PATH}  ({len(sheets_to_save)} dates stored)")
+    top_gain = df_today["Change %"].iloc[0] if not df_today.empty else 0
+    _log(f"Daily Top saved → {DAILY_TOP_PATH}  ({len(sheets_to_save)} dates, top gain: {top_gain:+.2f}%)")
 
 
 def _scan_bottom(all_close, all_high, all_low, all_vol, names, mcap_data, live_prices=None):
@@ -825,8 +851,8 @@ def run():
     for i, r in enumerate(top, 1):
         _log(f"  {i:2d}. {r['Stock']:12s}  Score {r['Score /10']}/10  Vol {r['Vol Ratio']:.1f}x  Price ₹{r['Price (₹)']}")
 
-    # ── Step 6: Top 30 daily movers ───────────────────────────────────────────
-    _save_daily_top(all_close, names, live_prices=live_prices)
+    # ── Step 6: Top daily movers (independent 5-day download, all NSE symbols) ─
+    _save_daily_top(symbols, names)
 
     # ── Step 7 & 8: Bottom Formation + Consolidation scans ────────────────────
     bottom_rows = _scan_bottom(all_close, all_high, all_low, all_vol, names, mcap_data, live_prices=live_prices)
