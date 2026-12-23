@@ -2,8 +2,10 @@ import warnings
 warnings.filterwarnings("ignore")
 
 import time
+import json
 import threading
 import streamlit as st
+import streamlit.components.v1 as components
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
@@ -21,7 +23,7 @@ st.set_page_config(
 st.markdown("""
 <style>
   /* Reduce Streamlit's default top padding */
-  .block-container { padding-top: 2rem !important; padding-bottom: 0.5rem !important; }
+  .block-container { padding-top: 1.2rem !important; padding-bottom: 0.5rem !important; }
   /* Shrink the title */
   h1 { font-size: 1.5rem !important; margin-bottom: 0 !important; padding-bottom: 0 !important; }
   /* Tighten caption under title */
@@ -31,6 +33,13 @@ st.markdown("""
   /* Smaller metric numbers */
   div[data-testid="stMetricValue"] { font-size: 1.4rem !important; }
   div[data-testid="stMetricLabel"] { font-size: 0.8rem !important; }
+  /* Reset transforms that break position:fixed inside Streamlit containers */
+  .appview-container, .main, section.main,
+  [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+    transform: none !important;
+    will-change: auto !important;
+    contain: none !important;
+  }
 </style>
 """, unsafe_allow_html=True)
 
@@ -474,7 +483,7 @@ with st.sidebar:
                         f"- Intrabar SL/TP via candle high/low\n"
                         f"- Force exit on EMA reversal")
 
-    st.caption("🔔 Hourly BUY alert runs automatically. Results appear top-right.")
+    st.caption("🔔 Hourly BUY alert runs automatically. Results appear as a banner at the top of the page.")
 
 
 # ── Indicators ────────────────────────────────────────────────────────────────
@@ -1525,8 +1534,12 @@ def _get_bg_state():
 
 _bg = _get_bg_state()
 
-# Always active — trigger page rerun every 1 hour
-st_autorefresh(interval=3_600_000, key="auto_refresh_timer")
+@st.cache_resource
+def _get_manual_scan_state():
+    """Module-level dict for manual scan results — survives reruns reliably."""
+    return {"results": None, "scan_mode": None, "group": None, "style": None, "interval": None}
+
+_ms = _get_manual_scan_state()
 
 now       = time.time()
 last_scan = st.session_state.get("auto_last_scan", 0)
@@ -1538,26 +1551,71 @@ if _bg["done"] and _bg["ts"] > last_scan:
     st.session_state["auto_last_scan"]  = _bg["ts"]
     st.session_state["auto_scan_style"] = _bg["style"]
     _bg["done"] = False
+    last_scan   = _bg["ts"]          # update local var so we don't re-trigger immediately
 
 # Start background thread if scan is due and not already running
 if now - last_scan >= one_hour and not _bg["running"]:
     _bg["running"] = True
-    # Fixed to Short Term (1–8 weeks): interval=1d, period=1y, vol_mult=1.1
     _iv, _per, _vm, _st = "1d", "1y", 1.1, "Short Term (1–8 weeks)"
 
     def _do_scan(_iv=_iv, _per=_per, _vm=_vm, _st=_st):
-        alerts = []
-        for tkr in AUTO_SCAN_TICKERS:
+        import yfinance as _yf_scan
+        alerts  = []
+        tickers = AUTO_SCAN_TICKERS
+        BATCH   = 100
+
+        for i in range(0, len(tickers), BATCH):
+            batch = tickers[i:i + BATCH]
             try:
-                sdf = fetch_and_process(tkr, _iv, _per, _vm)
-                if sdf is None or len(sdf) < 30:
+                dh = _yf_scan.download(
+                    batch, period=_per, interval=_iv,
+                    auto_adjust=True, progress=False, threads=True,
+                    group_by="ticker",
+                )
+                if dh.empty:
                     continue
-                sig, price_, *_ = get_live_signal(sdf, _iv)
-                if "BUY" in sig:
-                    name = next((n for n, t in NSE_STOCKS.items() if t == tkr), tkr)
-                    alerts.append({"name": name, "ticker": tkr, "price": round(price_, 2)})
             except Exception:
                 continue
+
+            for tkr in batch:
+                try:
+                    # Extract per-ticker slice from MultiIndex download
+                    if isinstance(dh.columns, pd.MultiIndex):
+                        if tkr not in dh.columns.get_level_values(0):
+                            continue
+                        df_raw = dh[tkr].copy()
+                    else:
+                        df_raw = dh.copy()
+
+                    df_raw.columns = [c.lower() for c in df_raw.columns]
+                    if not all(c in df_raw.columns for c in ["open", "high", "low", "close", "volume"]):
+                        continue
+
+                    df = df_raw[["open", "high", "low", "close", "volume"]].dropna().copy()
+                    if len(df) < 30:
+                        continue
+
+                    # Calculate the same indicators as fetch_and_process
+                    df["ema9"]    = calc_ema(df["close"], 9)
+                    df["ema21"]   = calc_ema(df["close"], 21)
+                    df["ema50"]   = calc_ema(df["close"], 50)
+                    df["rsi"]     = calc_rsi(df["close"], 14)
+                    df["adx"]     = calc_adx(df, 14)
+                    df["atr"]     = calc_atr(df, 14)
+                    df["avg_vol"] = df["volume"].rolling(20).mean()
+                    df["bb_mid"], df["bb_upper"], df["bb_lower"] = calc_bollinger(df["close"])
+                    df["vwap"]    = calc_vwap(df)
+
+                    sig, price_, *_ = get_live_signal(df, _iv)
+                    if "BUY" in sig:
+                        name = next(
+                            (n for n, t in NSE_STOCKS.items() if t == tkr),
+                            tkr.replace(".NS", "").replace(".BO", ""),
+                        )
+                        alerts.append({"name": name, "ticker": tkr, "price": round(price_, 2)})
+                except Exception:
+                    continue
+
         _bg["alerts"]  = alerts
         _bg["ts"]      = time.time()
         _bg["style"]   = _st
@@ -1567,69 +1625,99 @@ if now - last_scan >= one_hour and not _bg["running"]:
     threading.Thread(target=_do_scan, daemon=True).start()
     st.session_state["auto_scan_style"] = "Short Term (1–8 weeks)"
 
+# Autorefresh AFTER scan-start logic so the correct interval is chosen:
+# 10s poll while scan is running, 1h otherwise
 if _bg["running"]:
+    st_autorefresh(interval=10_000, key="scan_poll_timer")
     st.sidebar.caption("🔄 Scanning in background…")
+else:
+    st_autorefresh(interval=3_600_000, key="auto_refresh_timer")
 
-# ── Floating ALERT panel (top-right, always visible) ──────────────────────────
+# ── Top-of-page ALERT banner — injected via JS to bypass Streamlit transform ──
 buy_alerts  = st.session_state.get("auto_buy_alerts", [])
 last_scan_t = st.session_state.get("auto_last_scan", 0)
 
 if buy_alerts:
-    def _alert_row(a):
+    def _alert_chip(a):
         sym = a['ticker'].replace(".NS", "").replace(".BO", "")
         url = f"https://www.tradingview.com/chart/?symbol=NSE:{sym}"
         return (
-            f"<div style='display:flex;justify-content:space-between;align-items:center;"
-            f"padding:3px 0;border-bottom:1px solid #1e3a1e;font-size:11px;gap:6px'>"
-            f"<a href='{url}' target='_blank' style='color:#86efac;font-weight:600;"
-            f"text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>{a['name'][:16]}</a>"
-            f"<span style='color:#4ade80;font-size:10px;white-space:nowrap'>₹{a['price']:,.2f}</span></div>"
+            f"<a href='{url}' target='_blank' "
+            f"style='background:rgba(22,101,52,0.55);border:1px solid #166534;"
+            f"border-radius:4px;padding:2px 8px;font-size:11px;color:#86efac;"
+            f"font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0'>"
+            f"{sym} <span style='font-weight:400;color:#4ade80'>&#8377;{a['price']:,.0f}</span></a>"
         )
 
-    # Split into two columns
-    mid = (len(buy_alerts) + 1) // 2
-    col1_html = "".join(_alert_row(a) for a in buy_alerts[:mid])
-    col2_html = "".join(_alert_row(a) for a in buy_alerts[mid:])
-    rows_html = (
-        f"<div style='display:grid;grid-template-columns:1fr 1fr;gap:0 6px;"
-        f"border-top:1px solid #1e3a1e;margin-top:4px;padding-top:4px'>"
-        f"<div>{col1_html}</div><div>{col2_html}</div></div>"
+    chips_html  = "".join(_alert_chip(a) for a in buy_alerts)
+    scanned_at  = time.strftime("%H:%M", time.localtime(last_scan_t)) if last_scan_t else "—"
+    scroll_dur  = max(12, len(buy_alerts) * 90 // 80)
+
+    ticker_css = (
+        f"@keyframes _alert_scroll{{from{{transform:translateX(0)}}to{{transform:translateX(-50%)}}}}"
+        f"._alert_ticker{{display:flex;width:max-content;"
+        f"animation:_alert_scroll {scroll_dur}s linear infinite;}}"
+        f"._alert_ticker:hover{{animation-play-state:paused;}}"
     )
-    scanned_at = time.strftime("%H:%M", time.localtime(last_scan_t)) if last_scan_t else "—"
-    panel_html = f"""
-    <div style="position:fixed;top:60px;right:12px;z-index:9999;
-                background:#052e16;border:1px solid #166534;border-radius:10px;
-                padding:12px 14px;min-width:320px;max-width:380px;
-                box-shadow:0 4px 20px rgba(0,0,0,0.5);">
-      <div style="font-size:11px;color:#86efac;letter-spacing:1px;
-                  font-weight:700;margin-bottom:2px;">
-        🟢 ALERT &nbsp;·&nbsp; {len(buy_alerts)} BUY signals
-      </div>
-      <div style="font-size:10px;color:#4ade80;opacity:0.75;margin-bottom:4px;">
-        Short Term · 1d
-      </div>
-      {rows_html}
-      <div style="font-size:10px;color:#4ade80;margin-top:7px;opacity:0.7">
-        Last scanned: {scanned_at} &nbsp;·&nbsp; Next: +1h
-      </div>
-    </div>
-    """
+    banner_inner = (
+        f'<span style="font-size:11px;color:#86efac;font-weight:700;'
+        f'white-space:nowrap;flex-shrink:0;letter-spacing:0.5px">'
+        f'&#127902;&nbsp;{len(buy_alerts)}&nbsp;BUY</span>'
+        f'<span style="color:#166534;flex-shrink:0">&#9474;</span>'
+        f'<div style="overflow:hidden;flex:1;min-width:0">'
+        f'<div class="_alert_ticker">'
+        f'<div style="display:flex;align-items:center;gap:5px;padding-right:30px">{chips_html}</div>'
+        f'<div style="display:flex;align-items:center;gap:5px;padding-right:30px">{chips_html}</div>'
+        f'</div></div>'
+        f'<span style="font-size:10px;color:#4ade80;white-space:nowrap;'
+        f'flex-shrink:0;opacity:0.7;margin-left:8px">&#9201; {scanned_at}</span>'
+    )
+    banner_style = (
+        "position:fixed;top:0;left:0;right:0;z-index:999999;"
+        "background:#052e16;border-bottom:2px solid #16a34a;"
+        "height:38px;display:flex;align-items:center;"
+        "padding:0 14px;gap:10px;overflow:hidden;box-sizing:border-box;"
+        "font-family:Inter,sans-serif;"
+    )
 else:
     scanned_at = time.strftime("%H:%M", time.localtime(last_scan_t)) if last_scan_t else "scanning…"
-    panel_html = f"""
-    <div style="position:fixed;top:60px;right:12px;z-index:9999;
-                background:#0f172a;border:1px solid #1e293b;border-radius:10px;
-                padding:12px 14px;min-width:200px;
-                box-shadow:0 4px 20px rgba(0,0,0,0.5);">
-      <div style="font-size:11px;color:#94a3b8;letter-spacing:1px;font-weight:600">
-        🔔 ALERT &nbsp;·&nbsp; Short Term · 1d
-      </div>
-      <div style="font-size:11px;color:#64748b;margin-top:5px">
-        No BUY signals right now<br>Last: {scanned_at} · Next: +1h
-      </div>
-    </div>
-    """
-st.markdown(panel_html, unsafe_allow_html=True)
+    ticker_css = ""
+    banner_inner = (
+        f'<span style="font-size:11px;color:#64748b;font-weight:600">'
+        f'&#128276; No BUY signals &nbsp;&middot;&nbsp; Last: {scanned_at} &nbsp;&middot;&nbsp; Next: +1h'
+        f'</span>'
+    )
+    banner_style = (
+        "position:fixed;top:0;left:0;right:0;z-index:999999;"
+        "background:#0f172a;border-bottom:1px solid #1e293b;"
+        "height:34px;display:flex;align-items:center;"
+        "padding:0 14px;gap:8px;box-sizing:border-box;"
+        "font-family:Inter,sans-serif;"
+    )
+
+_inject_css  = f"var sty=p.createElement('style');sty.id='_bas';sty.textContent={json.dumps(ticker_css)};p.head.appendChild(sty);" if ticker_css else ""
+_inject_js = (
+    "<script>(function(){"
+    "var p=window.parent.document;"
+    "['_buy_alert_banner','_bas'].forEach(function(id){var e=p.getElementById(id);if(e)e.remove();});"
+    + _inject_css
+    # Measure sidebar right edge so the banner starts at the content area, not the full viewport
+    + "var sb=p.querySelector('[data-testid=\"stSidebar\"]');"
+    + "var lft=sb?Math.round(sb.getBoundingClientRect().right)+'px':'0px';"
+    + f"var b=p.createElement('div');b.id='_buy_alert_banner';"
+    + f"var sty2={json.dumps(banner_style)}+'left:'+lft;"
+    + "b.style.cssText=sty2;"
+    + f"b.innerHTML={json.dumps(banner_inner)};p.body.appendChild(b);"
+    # Auto-remove banner when user navigates away from Trading Setup page
+    + "var ti=p.querySelector('title');"
+    + "if(ti){var mo=new MutationObserver(function(){"
+    + "if(p.title.indexOf('Trading')<0){"
+    + "['_buy_alert_banner','_bas'].forEach(function(id){var e=p.getElementById(id);if(e)e.remove();});"
+    + "mo.disconnect();}});"
+    + "mo.observe(ti,{childList:true,characterData:true,subtree:true});}"
+    + "})();</script>"
+)
+components.html(_inject_js, height=0)
 
 # ══════════════════════════════════════════════════════════════════════════════
 # PAGE 1 — Chart & Backtest
@@ -1829,36 +1917,91 @@ elif page == "🔍  Stock Scanner":
         st.write("")
         sell_btn = st.button("🔴 SELL Signals", use_container_width=True)
 
-    scan_mode = "BUY" if buy_btn else ("SELL" if sell_btn else None)
+    # Run scan directly when button is clicked (no intermediate rerun needed)
+    if buy_btn:
+        scan_mode     = "BUY"
+        trigger_group = group
+    elif sell_btn:
+        scan_mode     = "SELL"
+        trigger_group = group
+    else:
+        scan_mode     = None
+        trigger_group = group
 
     if scan_mode:
-        st.session_state["scan_mode"]  = scan_mode
-        st.session_state["scan_group"] = group
-        tickers_to_scan = [t for t in SCAN_GROUPS[group] if t and not t.startswith("^")]
+        _ms["scan_mode"] = scan_mode
+        _ms["group"]     = trigger_group
+        tickers_to_scan = [t for t in SCAN_GROUPS[trigger_group] if t and not t.startswith("^")]
         results = []
-        label   = scan_mode
-        prog    = st.progress(0, text=f"Scanning for {label} signals…")
+        BATCH   = 100
+        prog    = st.progress(0, text=f"Downloading price data…")
 
-        for i, tkr in enumerate(tickers_to_scan):
-            prog.progress((i + 1) / len(tickers_to_scan), text=f"Checking {tkr}…")
+        # Batch-download all tickers at once (much faster than one-by-one)
+        all_data: dict = {}
+        for bi in range(0, len(tickers_to_scan), BATCH):
+            batch = tickers_to_scan[bi:bi + BATCH]
+            prog.progress(
+                (bi + BATCH) / (len(tickers_to_scan) + BATCH),
+                text=f"Downloading batch {bi // BATCH + 1} / {-(-len(tickers_to_scan) // BATCH)}…",
+            )
             try:
-                sdf = fetch_and_process(tkr, interval, period, vol_mult)
-                if sdf is None or len(sdf) < 30:
+                dh = yf.download(
+                    batch, period=period, interval=interval,
+                    auto_adjust=True, progress=False, threads=True,
+                    group_by="ticker",
+                )
+                if dh.empty:
                     continue
-                sig, price_, rsi_, ema9_, ema21_, vol_, avg_vol_, conds = get_live_signal(sdf, interval)
+                for tkr in batch:
+                    try:
+                        if isinstance(dh.columns, pd.MultiIndex):
+                            if tkr not in dh.columns.get_level_values(0):
+                                continue
+                            df_raw = dh[tkr].copy()
+                        else:
+                            df_raw = dh.copy()
+                        df_raw.columns = [c.lower() for c in df_raw.columns]
+                        if all(c in df_raw.columns for c in ["open", "high", "low", "close", "volume"]):
+                            all_data[tkr] = df_raw[["open", "high", "low", "close", "volume"]].dropna().copy()
+                    except Exception:
+                        continue
+            except Exception:
+                continue
+
+        # Process each ticker's data for signals
+        prog.progress(0.95, text="Calculating signals…")
+        for tkr, df_raw in all_data.items():
+            try:
+                if len(df_raw) < 30:
+                    continue
+                df = df_raw.copy()
+                df["ema9"]    = calc_ema(df["close"], 9)
+                df["ema21"]   = calc_ema(df["close"], 21)
+                df["ema50"]   = calc_ema(df["close"], 50)
+                df["rsi"]     = calc_rsi(df["close"], 14)
+                df["adx"]     = calc_adx(df, 14)
+                df["atr"]     = calc_atr(df, 14)
+                df["avg_vol"] = df["volume"].rolling(20).mean()
+                df["bb_mid"], df["bb_upper"], df["bb_lower"] = calc_bollinger(df["close"])
+                df["vwap"]    = calc_vwap(df)
+
+                sig, price_, rsi_, ema9_, ema21_, vol_, avg_vol_, conds = get_live_signal(df, interval)
+
+                # Only keep signals matching the requested mode
+                if scan_mode == "BUY"  and "BUY"  not in sig: continue
+                if scan_mode == "SELL" and "SELL" not in sig: continue
+
                 name = next((n for n, t in NSE_STOCKS.items() if t == tkr), tkr)
 
-                # Approx target: recent swing high (60 bars) or at least 8% above entry (BUY)
-                #                recent swing low  (60 bars) or at least 8% below entry (SELL)
                 try:
-                    highs = list(sdf["high"].dropna().astype(float))
-                    lows  = list(sdf["low"].dropna().astype(float))
-                    n60h  = highs[-min(60, len(highs)):]
-                    n60l  = lows[-min(60, len(lows)):]
+                    highs  = list(df["high"].dropna().astype(float))
+                    lows   = list(df["low"].dropna().astype(float))
+                    n60h   = highs[-min(60, len(highs)):]
+                    n60l   = lows[-min(60, len(lows)):]
                     if "BUY" in sig or "Bullish" in sig:
-                        tgt    = round(max(max(n60h), price_ * 1.08), 2)
+                        tgt = round(max(max(n60h), price_ * 1.08), 2)
                     elif "SELL" in sig or "Bearish" in sig:
-                        tgt    = round(min(min(n60l), price_ * 0.92), 2)
+                        tgt = round(min(min(n60l), price_ * 0.92), 2)
                     else:
                         tgt = None
                     upside = round((tgt - price_) / price_ * 100, 1) if tgt else None
@@ -1866,36 +2009,35 @@ elif page == "🔍  Stock Scanner":
                     tgt, upside = None, None
 
                 results.append({
-                    "Signal"    : sig,
-                    "Company"   : name,
-                    "Ticker"    : tkr,
-                    "Price ₹"   : round(price_, 2),
-                    "Target ₹"  : tgt,
-                    "Upside %"  : upside,
-                    "RSI"       : round(rsi_, 1),
-                    "EMA9"      : round(ema9_, 2),
-                    "EMA21"     : round(ema21_, 2),
-                    "Vol / Avg" : f"{vol_/avg_vol_:.2f}x" if avg_vol_ else "—",
+                    "Signal"   : sig,
+                    "Company"  : name,
+                    "Ticker"   : tkr,
+                    "Price ₹"  : round(price_, 2),
+                    "Target ₹" : tgt,
+                    "Upside %": upside,
+                    "RSI"      : round(rsi_, 1),
+                    "EMA9"     : round(ema9_, 2),
+                    "EMA21"    : round(ema21_, 2),
+                    "Vol / Avg": f"{vol_/avg_vol_:.2f}x" if avg_vol_ else "—",
                 })
             except Exception:
                 continue
 
         prog.empty()
-        st.session_state["scan_results"]   = results
-        st.session_state["scan_style"]     = style
-        st.session_state["scan_interval"]  = interval
+        _ms["results"]  = results
+        _ms["style"]    = style
+        _ms["interval"] = interval
+        st.rerun()
 
     # ── Clear stale results if trading style / interval changed ─────────────
-    if (st.session_state.get("scan_interval") and
-            st.session_state.get("scan_interval") != interval):
-        for k in ("scan_results", "scan_mode", "scan_group", "scan_style", "scan_interval"):
-            st.session_state.pop(k, None)
+    if _ms.get("interval") and _ms.get("interval") != interval:
+        _ms.update({"results": None, "scan_mode": None, "group": None, "style": None, "interval": None})
 
-    # ── Display scan results (from session state so they survive reruns) ───────
-    results    = st.session_state.get("scan_results")
-    scan_mode  = st.session_state.get("scan_mode")
-    scan_group = st.session_state.get("scan_group", group)
-    scan_style_used = st.session_state.get("scan_style", style)
+    # ── Display scan results ───────────────────────────────────────────────
+    results         = _ms.get("results")
+    scan_mode       = _ms.get("scan_mode")
+    scan_group      = _ms.get("group", group)
+    scan_style_used = _ms.get("style", style)
 
     def highlight_signal(val):
         v = str(val)
@@ -1964,28 +2106,32 @@ elif page == "🔍  Stock Scanner":
     if results is None:
         st.info("Select a stock group, then click **🟢 BUY Signals** or **🔴 SELL Signals** to scan.")
     else:
-        rdf     = pd.DataFrame(results)
-        label   = scan_mode
-        matches = rdf[rdf["Signal"].str.contains(scan_mode, na=False)].copy()
-        watches = rdf[rdf["Signal"].str.contains("Watch", na=False)].copy()
-
-        s1, s2, s3 = st.columns(3)
-        icon = "🟢" if scan_mode == "BUY" else "🔴"
-        s1.metric(f"{icon} {label} signals found", len(matches))
-        s2.metric("🟡 Almost ready (WATCH)", len(watches))
-        s3.metric("Total scanned", len(rdf))
-        st.caption(f"Trading Style: **{scan_style_used}** · {interval} · {period}")
-
-        if matches.empty:
-            st.warning(f"No {label} signals right now. Check the WATCH list below — those are close.")
+        rdf = pd.DataFrame(results)
+        if rdf.empty or "Signal" not in rdf.columns:
+            icon = "🟢" if scan_mode == "BUY" else "🔴"
+            st.info(f"No {icon} {scan_mode} signals found in the scanned group. Try a different group or interval.")
         else:
-            header = "### 🟢 BUY Signals — Stocks to Enter" if scan_mode == "BUY" else "### 🔴 SELL / SHORT Signals"
-            st.markdown(header)
-            render_table(matches.to_dict("records"), key_prefix="match")
+            label   = scan_mode
+            matches = rdf[rdf["Signal"].str.contains(scan_mode, na=False)].copy()
+            watches = rdf[rdf["Signal"].str.contains("Watch", na=False)].copy()
 
-        if not watches.empty:
-            with st.expander(f"👀 {len(watches)} stocks almost ready — WATCH list (1 condition missing)"):
-                render_table(watches.to_dict("records"), key_prefix="watch")
+            s1, s2, s3 = st.columns(3)
+            icon = "🟢" if scan_mode == "BUY" else "🔴"
+            s1.metric(f"{icon} {label} signals found", len(matches))
+            s2.metric("🟡 Almost ready (WATCH)", len(watches))
+            s3.metric("Total scanned", len(rdf))
+            st.caption(f"Trading Style: **{scan_style_used}** · {interval} · {period}")
+
+            if matches.empty:
+                st.warning(f"No {label} signals right now. Check the WATCH list below — those are close.")
+            else:
+                header = "### 🟢 BUY Signals — Stocks to Enter" if scan_mode == "BUY" else "### 🔴 SELL / SHORT Signals"
+                st.markdown(header)
+                render_table(matches.to_dict("records"), key_prefix="match")
+
+            if not watches.empty:
+                with st.expander(f"👀 {len(watches)} stocks almost ready — WATCH list (1 condition missing)"):
+                    render_table(watches.to_dict("records"), key_prefix="watch")
 
         _sl_str = f"{atr_sl_mult}×ATR" if use_atr else f"{stop_pct*100:.1f}%"
         _tp_str = f"{atr_tp_mult}×ATR" if use_atr else f"{target_pct*100:.1f}%"

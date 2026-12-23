@@ -302,7 +302,7 @@ def _save_history(rows, top_n=15, keep_days=60, prefix="", sort_cols=None):
     _write_formatted_excel(HIST_PATH, all_sheets, streak_stocks=streak_stocks)
     _log(f"Saved {len(df_new)} rows to history.xlsx (sheet: {today}, prefix='{prefix}', {len(sheets_this)} dates stored)")
 
-def _save_daily_top(symbols, names, top_n=50, keep_days=30):
+def _save_daily_top(symbols, names, top_n=25, keep_days=30):
     """Download 5-day price history for ALL NSE symbols and save top daily movers.
     Uses a dedicated short download so coverage isn't limited by the 1Y screener data,
     and correctly captures upper-circuit stocks that have no intraday 5-min bars.

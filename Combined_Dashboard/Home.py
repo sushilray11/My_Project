@@ -53,33 +53,13 @@ def _fetch_markets():
             t  = yf.Ticker(sym)
             fi = t.fast_info
             if sym.endswith("=F"):
-                # Futures trade nearly 24h. Compare live price to previous
-                # settlement. The tricky part: when viewing from India in the
-                # morning, no US daily bar for today may exist yet (pre-market).
-                # If the last bar is today (ET) → use iloc[-2] (yesterday settle).
-                # If no today bar yet → use iloc[-1] (last bar = yesterday settle).
-                import pytz as _pytz
-                from datetime import datetime as _dt
-                hist_f = t.history(period="5d", interval="1d", auto_adjust=True)
-                hist_f = hist_f.dropna(subset=["Close"])
-                if len(hist_f) >= 2:
-                    try:
-                        price = float(fi.last_price)
-                    except Exception:
-                        price = float(hist_f["Close"].iloc[-1])
-                    _et = _pytz.timezone("America/New_York")
-                    _today_et = _dt.now(_et).date()
-                    _last_bar_date = hist_f.index[-1].date()
-                    if _last_bar_date >= _today_et:
-                        # In-progress today bar exists → yesterday's settle
-                        prev_settle = float(hist_f["Close"].iloc[-2])
-                    else:
-                        # No today bar yet (pre-market) → last bar = yesterday settle
-                        prev_settle = float(hist_f["Close"].iloc[-1])
-                    if price > 0 and prev_settle > 0:
-                        chg = (price - prev_settle) / prev_settle * 100
-                    else:
-                        price = None
+                # Use yfinance's own regularMarketChangePercent — avoids
+                # bar-alignment errors; yfinance calculates vs previous session.
+                info_d = t.info
+                price  = info_d.get("regularMarketPrice")
+                chg    = info_d.get("regularMarketChangePercent") or 0.0
+                if not price or price <= 0:
+                    price = None
             else:
                 # Spot index / FX / commodity: compare last_price to previous_close
                 price = float(fi.last_price)
@@ -253,13 +233,13 @@ def _pcr_tile(pcr, ce_oi, pe_oi):
                 f"<div style='font-size:15px;font-weight:700;color:#d1d5db'>—</div>"
                 f"<div style='font-size:11px;color:#d1d5db;margin-top:2px'>Unavailable</div></div>")
     if pcr >= 1.3:
-        label, color, icon = "Oversold", "#16a34a", "🐻"
-    elif pcr >= 1.0:
-        label, color, icon = "Neutral–Bearish", "#f59e0b", "⚖"
-    elif pcr >= 0.8:
-        label, color, icon = "Neutral–Bullish", "#f59e0b", "⚖"
-    else:
         label, color, icon = "Overbought", "#dc2626", "🐂"
+    elif pcr >= 1.0:
+        label, color, icon = "Neutral–Bullish", "#f59e0b", "⚖"
+    elif pcr >= 0.8:
+        label, color, icon = "Neutral–Bearish", "#f59e0b", "⚖"
+    else:
+        label, color, icon = "Oversold", "#16a34a", "🐻"
     return (f"<div style='padding:10px 14px;background:#f9fafb;border-radius:10px;"
             f"border:1px solid #e5e7eb;min-width:110px;flex:1'>"
             f"<div style='font-size:11px;color:#1e40af;font-weight:700;margin-bottom:4px;letter-spacing:0.2px'>📉 Nifty PCR</div>"

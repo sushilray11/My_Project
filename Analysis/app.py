@@ -2417,7 +2417,331 @@ def _history_tab():
                     st.info(f"Could not load details for {sel_date}.")
 
 
-tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
+# ── Fundamental Screener — module-level cache (survives reruns) ───────────────
+@st.cache_resource
+def _get_fs_cache():
+    return {
+        "all_data": None, "filtered": None, "not_found": None, "excel_path": None,
+        "running": False, "done": False, "progress": 0.0, "progress_text": "",
+    }
+
+_fs_cache = _get_fs_cache()
+
+
+def _run_screener_bg():
+    """Background thread: runs screener without blocking the UI."""
+    import os, sys, datetime, threading
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
+    _dir = os.path.dirname(os.path.abspath(__file__))
+    if _dir not in sys.path:
+        sys.path.insert(0, _dir)
+    from fundamental_screener import fetch_fundamentals, passes_filters, write_excel, STOCKS
+
+    total      = len(STOCKS)
+    results_map = {}
+    lock       = threading.Lock()
+
+    def _fetch(sym):
+        result = fetch_fundamentals(sym)
+        with lock:
+            results_map[sym] = result
+            done = len(results_map)
+            _fs_cache["progress"]      = done / total
+            _fs_cache["progress_text"] = f"Fetching fundamentals… {done} / {total}"
+
+    with ThreadPoolExecutor(max_workers=5) as exc:
+        exc.map(_fetch, STOCKS)
+
+    _fs_cache["progress_text"] = "Saving Excel…"
+    all_data  = [v for s in STOCKS for v in [results_map.get(s)] if v is not None]
+    not_found = [s for s in STOCKS if results_map.get(s) is None]
+    filtered  = [d for d in all_data if all(passes_filters(d))]
+
+    exports_dir = os.path.join(_dir, "exports")
+    os.makedirs(exports_dir, exist_ok=True)
+    date_str = datetime.date.today().strftime("%Y%m%d")
+    out_path = os.path.join(exports_dir, f"fundamental_screener_{date_str}.xlsx")
+    write_excel(filtered, all_data, not_found, out_path)
+
+    _fs_cache["all_data"]   = all_data
+    _fs_cache["filtered"]   = filtered
+    _fs_cache["not_found"]  = not_found
+    _fs_cache["excel_path"] = out_path
+    _fs_cache["running"]    = False
+    _fs_cache["done"]       = True
+
+
+def _fundamental_tab():
+    import os, sys, glob, threading
+    from streamlit_autorefresh import st_autorefresh
+
+    _dir = os.path.dirname(os.path.abspath(__file__))
+    if _dir not in sys.path:
+        sys.path.insert(0, _dir)
+    from fundamental_screener import passes_filters, STOCKS, PE_LIMIT
+
+    st.markdown("""
+    <div class="section-header">
+        <span class="section-header-title">🔬 Fundamental Screener</span>
+        <span class="section-badge">PE &lt; 40 · Profit Growing</span>
+    </div>
+    <div class="section-body">
+    """, unsafe_allow_html=True)
+
+    c1, c2 = st.columns([4, 1])
+    with c1:
+        st.markdown(
+            f'<div style="color:#475569;font-size:0.88rem;padding-top:6px">'
+            f'Screens <b>{len(STOCKS)}</b> NSE stocks for <b>PE &lt; {PE_LIMIT}</b> and '
+            f'<b>net profit growing for 2+ consecutive years</b>. '
+            f'Est. time: 2–4 min.</div>',
+            unsafe_allow_html=True
+        )
+    with c2:
+        run_btn = st.button(
+            "🚀 Run Screener",
+            type="primary",
+            use_container_width=True,
+            disabled=bool(_fs_cache.get("running")),
+        )
+
+    # Launch background thread on click — no st.rerun() so the tab stays selected
+    if run_btn and not _fs_cache.get("running"):
+        _fs_cache.update({
+            "running": True, "done": False, "all_data": None,
+            "progress": 0.0, "progress_text": "Starting…",
+        })
+        threading.Thread(target=_run_screener_bg, daemon=True).start()
+
+    # Show progress bar while running (autorefresh also set up here)
+    if _fs_cache.get("running"):
+        st_autorefresh(interval=3000, key="fs_poll")
+        st.progress(
+            float(_fs_cache.get("progress", 0.0)),
+            text=_fs_cache.get("progress_text", "Running…"),
+        )
+        st.markdown("</div>", unsafe_allow_html=True)
+        return
+
+    # ── Results ───────────────────────────────────────────────────────────────
+    all_data   = _fs_cache.get("all_data")
+    filtered   = _fs_cache.get("filtered") or []
+    not_found  = _fs_cache.get("not_found") or []
+    excel_path = _fs_cache.get("excel_path")
+
+    if all_data is None:
+        exports_dir = os.path.join(_dir, "exports")
+        existing = sorted(glob.glob(os.path.join(exports_dir, "fundamental_screener_*.xlsx")), reverse=True)
+        if existing:
+            st.info(f"Previous run: **{os.path.basename(existing[0])}** — click **🚀 Run Screener** to refresh.")
+        else:
+            st.info("Click **🚀 Run Screener** to start. Estimated time: 2–4 minutes.")
+        st.markdown("</div>", unsafe_allow_html=True)
+        return
+
+    # Metrics
+    pe_pass     = sum(1 for d in all_data if passes_filters(d)[0])
+    profit_pass = sum(1 for d in all_data if passes_filters(d)[1])
+
+    mc1, mc2, mc3, mc4, mc5 = st.columns(5)
+    mc1.metric("Stocks Screened", len(all_data))
+    mc2.metric("PE < 40", pe_pass)
+    mc3.metric("Profit Growing", profit_pass)
+    mc4.metric("Both Filters ✅", len(filtered))
+    mc5.metric("Not Found", len(not_found))
+
+    if excel_path and os.path.exists(excel_path):
+        with open(excel_path, "rb") as fh:
+            st.download_button(
+                "⬇️ Download Excel",
+                data=fh.read(),
+                file_name=os.path.basename(excel_path),
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            )
+
+    _PCT_COLS  = ["Growth Y1%", "Growth Y2%", "vs EMA200%", "1Y Ret%", "2Y Ret%", "3M Ret%"]
+    _PASS_COLS = ["PE < 40", "Profit ↑"]
+    _COL_CFG   = {c: st.column_config.NumberColumn(c, format="%.1f%%") for c in _PCT_COLS}
+    _COL_CFG["PE"]         = st.column_config.NumberColumn("PE", format="%.1f")
+    _COL_CFG["Price ₹"]    = st.column_config.NumberColumn("Price ₹", format="₹%.2f")
+    _COL_CFG["Mkt Cap Cr"] = st.column_config.NumberColumn("Mkt Cap Cr", format="%.0f")
+    _COL_CFG["NP Y1 Cr"]   = st.column_config.NumberColumn("NP Y1 Cr", format="%.2f")
+    _COL_CFG["NP Y2 Cr"]   = st.column_config.NumberColumn("NP Y2 Cr", format="%.2f")
+    _COL_CFG["NP Y3 Cr"]   = st.column_config.NumberColumn("NP Y3 Cr", format="%.2f")
+
+    def _build_df(data_list):
+        rows = []
+        for d in data_list:
+            pe_ok, pr_ok = passes_filters(d)
+            rows.append({
+                "Symbol"     : d["symbol"],
+                "Company"    : d["name"],
+                "Sector"     : d["sector"],
+                "Price ₹"    : d["price"],
+                "PE"         : d["pe"],
+                "Mkt Cap Cr" : d["mcap_cr"],
+                "NP Y1 Cr"   : d["y1"],
+                "NP Y2 Cr"   : d["y2"],
+                "NP Y3 Cr"   : d["y3"],
+                "Growth Y1%" : d["g1"],
+                "Growth Y2%" : d["g2"],
+                "vs EMA200%" : d.get("vs_ema200"),
+                "1Y Ret%"    : d.get("ret_1y"),
+                "2Y Ret%"    : d.get("ret_2y"),
+                "3M Ret%"    : d.get("ret_3m"),
+                "PE < 40"    : "✅" if pe_ok else "❌",
+                "Profit ↑"   : "✅" if pr_ok else "❌",
+            })
+        return pd.DataFrame(rows)
+
+    def _style(df):
+        def pct_color(val):
+            try:
+                return "color:#16a34a;font-weight:600" if float(val) > 0 else "color:#dc2626"
+            except Exception:
+                return ""
+        def pass_color(val):
+            return "color:#16a34a;font-weight:700" if val == "✅" else "color:#dc2626;font-weight:700"
+        s = df.style
+        existing_pct = [c for c in _PCT_COLS if c in df.columns]
+        if existing_pct:
+            s = s.map(pct_color, subset=existing_pct)
+        for c in _PASS_COLS:
+            if c in df.columns:
+                s = s.map(pass_color, subset=[c])
+        return s
+
+    ftab1, ftab2 = st.tabs(["✅ Passed Both Filters", "📋 All Screened"])
+
+    with ftab1:
+        if not filtered:
+            st.info("No stocks passed both filters.")
+        else:
+            def _score(d):
+                vs_ema = d.get("vs_ema200") or 0
+                ret_3m = d.get("ret_3m")    or 0
+                ret_2y = d.get("ret_2y")    or 0
+                g1     = d.get("g1")        or 0
+                g2     = d.get("g2")        or 0
+                pe     = d.get("pe")        or 99
+                mcap   = d.get("mcap_cr")   or 0
+
+                # Short-term: price above 200 EMA, recent momentum, earnings acceleration
+                ss  = 0
+                ss += 2 if vs_ema > 0  else 0
+                ss += 1 if ret_3m > 0  else 0
+                ss += 1 if ret_3m > 10 else 0
+                ss += 1 if g1 > g2     else 0
+                ss += 1 if g1 > 20     else 0
+                ss += 1 if pe < 25     else (-1 if pe >= 35 else 0)
+
+                # Long-term: consistent high growth, fair valuation, proven track record
+                ls  = 0
+                ls += 3 if (g1 > 15 and g2 > 15) else (2 if (g1 > 10 and g2 > 10) else 0)
+                ls += 1 if g1 > g2     else 0
+                ls += 2 if pe < 20     else (1 if pe < 30 else 0)
+                ls += 1 if ret_2y > 20 else 0
+                ls += 1 if mcap > 1000 else 0
+
+                sl = "🟢 Strong" if ss >= 5 else ("🟡 Likely"  if ss >= 3 else "⚪ Neutral")
+                ll = "🟢 Strong" if ls >= 5 else ("🟡 Good"    if ls >= 3 else "⚪ Average")
+                return ss, ls, sl, ll
+
+            scored = [(d, *_score(d)) for d in filtered]
+
+            # ── Top picks summary ─────────────────────────────────────────────
+            st_top = sorted(scored, key=lambda x: x[1], reverse=True)[:5]
+            lt_top = sorted(scored, key=lambda x: x[2], reverse=True)[:5]
+
+            col_st, col_lt = st.columns(2)
+            with col_st:
+                st.markdown(
+                    '<div style="background:#eff6ff;border-left:4px solid #3b82f6;'
+                    'padding:10px 14px;border-radius:6px;margin-bottom:8px">'
+                    '<b style="color:#1e40af">📈 Short-Term Picks &nbsp;·&nbsp; 3–4 months</b></div>',
+                    unsafe_allow_html=True
+                )
+                for d, ss, ls, sl, ll in st_top:
+                    if ss >= 3:
+                        r3 = f"{d.get('ret_3m',0):+.1f}%" if d.get('ret_3m') is not None else "—"
+                        ema = f"EMA {d.get('vs_ema200',0):+.1f}%" if d.get('vs_ema200') is not None else ""
+                        st.markdown(
+                            f"**{d['symbol']}** &nbsp;{sl}&nbsp; "
+                            f"<span style='color:#64748b;font-size:0.82rem'>"
+                            f"PE {d['pe']} · 3M {r3} · {ema}</span>",
+                            unsafe_allow_html=True
+                        )
+
+            with col_lt:
+                st.markdown(
+                    '<div style="background:#f0fdf4;border-left:4px solid #22c55e;'
+                    'padding:10px 14px;border-radius:6px;margin-bottom:8px">'
+                    '<b style="color:#166534">🏦 Long-Term Picks &nbsp;·&nbsp; 1+ year</b></div>',
+                    unsafe_allow_html=True
+                )
+                for d, ss, ls, sl, ll in lt_top:
+                    if ls >= 3:
+                        g1v = f"{d.get('g1',0):+.1f}%" if d.get('g1') is not None else "—"
+                        g2v = f"{d.get('g2',0):+.1f}%" if d.get('g2') is not None else "—"
+                        st.markdown(
+                            f"**{d['symbol']}** &nbsp;{ll}&nbsp; "
+                            f"<span style='color:#64748b;font-size:0.82rem'>"
+                            f"PE {d['pe']} · Growth Y1 {g1v} Y2 {g2v}</span>",
+                            unsafe_allow_html=True
+                        )
+
+            st.divider()
+
+            # ── Full table with signal columns ────────────────────────────────
+            score_map = {d["symbol"]: _score(d) for d in filtered}
+            df_pass   = _build_df(filtered).drop(columns=["PE < 40", "Profit ↑"])
+            df_pass.insert(1, "ST Signal", df_pass["Symbol"].map(lambda s: score_map.get(s, (0,0,"⚪","⚪"))[2]))
+            df_pass.insert(2, "LT Signal", df_pass["Symbol"].map(lambda s: score_map.get(s, (0,0,"⚪","⚪"))[3]))
+            df_pass["_ss"] = df_pass["Symbol"].map(lambda s: score_map.get(s, (0,0,"⚪","⚪"))[0])
+            df_pass = df_pass.sort_values("_ss", ascending=False).drop(columns=["_ss"])
+
+            def _style_pass(df):
+                def pct_color(val):
+                    try: return "color:#16a34a;font-weight:600" if float(val) > 0 else "color:#dc2626"
+                    except: return ""
+                def sig_color(val):
+                    v = str(val)
+                    if "🟢" in v: return "color:#166534;font-weight:700;background-color:#dcfce7"
+                    if "🟡" in v: return "color:#854d0e;font-weight:600;background-color:#fef9c3"
+                    return "color:#94a3b8"
+                s = df.style
+                existing_pct = [c for c in _PCT_COLS if c in df.columns]
+                if existing_pct:
+                    s = s.map(pct_color, subset=existing_pct)
+                for c in ["ST Signal", "LT Signal"]:
+                    if c in df.columns:
+                        s = s.map(sig_color, subset=[c])
+                return s
+
+            col_cfg = dict(_COL_CFG)
+            st.dataframe(
+                _style_pass(df_pass),
+                use_container_width=True,
+                hide_index=True,
+                height=min(600, 38 + len(df_pass) * 35),
+                column_config=col_cfg,
+            )
+
+    with ftab2:
+        df_all = _build_df(all_data)
+        st.dataframe(
+            _style(df_all),
+            use_container_width=True,
+            hide_index=True,
+            height=min(700, 38 + len(df_all) * 35),
+            column_config=_COL_CFG,
+        )
+
+    st.markdown("</div>", unsafe_allow_html=True)
+
+
+tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
     "📋 F&O Stocks",
     "🔮 Probable Upside",
     "🎯 Support Entry",
@@ -2425,6 +2749,7 @@ tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
     "📊 Backtest",
     "🏭 Industry",
     "📅 History",
+    "🔬 Fundamental",
 ])
 
 with tab1:
@@ -2447,3 +2772,6 @@ with tab6:
 
 with tab7:
     _history_tab()
+
+with tab8:
+    _fundamental_tab()

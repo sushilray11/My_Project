@@ -832,7 +832,7 @@ def _refresh_top_performers(progress_placeholder=None):
     while _today.weekday() >= 5:
         _today -= _dt2.timedelta(days=1)
     date_str = str(_today)
-    df_today = (pd.DataFrame(rows).sort_values("Change %", ascending=False).head(50).reset_index(drop=True))
+    df_today = (pd.DataFrame(rows).sort_values("Change %", ascending=False).head(25).reset_index(drop=True))
     df_today.index += 1
     _dtp = _os.path.join(_DIR, "dailyTop.xlsx")
     existing = {}
@@ -852,7 +852,7 @@ def _refresh_top_performers(progress_placeholder=None):
 # ── TAB 2: TOP PERFORMERS ─────────────────────────────────────────────────────
 with tab2:
     st.caption(
-        "Top 50 daily movers for each of the last 7 trading days — most recent date shown first. "
+        "Top 25 daily movers for each of the last 7 trading days — most recent date shown first. "
         "Expand any date to see its full stock list with Change % and Price."
     )
 
@@ -986,7 +986,7 @@ with tab2:
                     st.dataframe(
                         df_show,
                         use_container_width=True,
-                        height=min(850, 56 + len(df_show) * 35),
+                        height=56 + len(df_show) * 35,
                         column_config=col_cfg,
                     )
 

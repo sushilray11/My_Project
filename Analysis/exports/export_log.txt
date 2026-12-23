@@ -646,3 +646,237 @@ KeyError: 'Score /10'
 [15:00:29] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-11-27)
 [15:00:30] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
 [15:00:30] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:06] NSE F&O Daily Export starting…
+[15:00:06] F&O list: 217 stocks (Cache (fresh))
+[15:00:06] Downloading 1Y price history for all stocks…
+[15:00:17] Download complete. Running screeners…
+[15:00:17] Market open — fetching live 5-min prices…
+[15:00:27] Live prices fetched for 217 stocks
+[15:00:27] Probable Upside:        15 candidates
+[15:00:27] Support Entry:          15 candidates
+[15:00:27] Consolidation Breakout: 2 candidates
+[15:00:27] Green stocks — Upside: 0, Support: 6, Consol: 2
+[15:00:31] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-11-30)
+[15:00:31] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
+[15:00:31] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:06] NSE F&O Daily Export starting…
+[15:00:06] F&O list: 217 stocks (Cache (fresh))
+[15:00:06] Downloading 1Y price history for all stocks…
+[15:00:12] Download complete. Running screeners…
+[15:00:12] Market open — fetching live 5-min prices…
+
+10 Failed downloads:
+['TIINDIA.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 492924 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['POWERGRID.NS', 'TATAPOWER.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 492914 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['LAURUSLABS.NS', 'LT.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 492747 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['ICICILIFE.NS', 'LICI.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 492764 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['BOSCHLTD.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 492902 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['RECLTD.NS']: Timeout('Failed to perform, curl: (28) Connection timed out after 492746 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+['SYRMA.NS']: Timeout('Failed to perform, curl: (28) Operation timed out after 492923 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.')
+[15:08:31] Live prices fetched for 207 stocks
+[15:08:31] Probable Upside:        15 candidates
+[15:08:32] Support Entry:          15 candidates
+[15:08:32] Consolidation Breakout: 3 candidates
+[15:08:32] Green stocks — Upside: 0, Support: 0, Consol: 0
+[15:08:35] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-12-01)
+[15:08:36] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
+[15:08:36] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:06] NSE F&O Daily Export starting…
+[15:00:07] F&O list: 217 stocks (Zerodha Live)
+[15:00:07] Downloading 1Y price history for all stocks…
+[15:00:14] Download complete. Running screeners…
+[15:00:14] Market open — fetching live 5-min prices…
+[15:00:22] Live prices fetched for 217 stocks
+[15:00:22] Probable Upside:        15 candidates
+[15:00:22] Support Entry:          15 candidates
+[15:00:22] Consolidation Breakout: 4 candidates
+[15:00:22] Green stocks — Upside: 0, Support: 1, Consol: 0
+[15:00:26] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-12-02)
+[15:00:27] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
+[15:00:27] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:06] NSE F&O Daily Export starting…
+[15:00:06] F&O list: 217 stocks (Cache (fresh))
+[15:00:06] Downloading 1Y price history for all stocks…
+[15:00:13] Download complete. Running screeners…
+[15:00:13] Market open — fetching live 5-min prices…
+[15:00:20] Live prices fetched for 217 stocks
+[15:00:20] Probable Upside:        15 candidates
+[15:00:20] Support Entry:          15 candidates
+[15:00:20] Consolidation Breakout: 1 candidates
+[15:00:20] Green stocks — Upside: 0, Support: 0, Consol: 0
+[15:00:24] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-12-03)
+[15:00:25] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
+[15:00:25] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:07] NSE F&O Daily Export starting…
+[15:00:07] F&O list: 217 stocks (Cache (fresh))
+[15:00:07] Downloading 1Y price history for all stocks…
+[15:00:19] Download complete. Running screeners…
+[15:00:19] Market open — fetching live 5-min prices…
+[15:00:29] Live prices fetched for 217 stocks
+[15:00:29] Probable Upside:        15 candidates
+[15:00:29] Support Entry:          15 candidates
+[15:00:30] Consolidation Breakout: 1 candidates
+[15:00:30] Green stocks — Upside: 0, Support: 5, Consol: 0
+[15:00:34] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-12-04)
+[15:00:34] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
+[15:00:34] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:06] NSE F&O Daily Export starting…
+[15:00:06] F&O list: 217 stocks (Cache (fresh))
+[15:00:06] Downloading 1Y price history for all stocks…
+[15:00:19] Download complete. Running screeners…
+[15:00:19] Market open — fetching live 5-min prices…
+[15:00:30] Live prices fetched for 217 stocks
+[15:00:30] Probable Upside:        15 candidates
+[15:00:30] Support Entry:          15 candidates
+[15:00:30] Consolidation Breakout: 5 candidates
+[15:00:30] Green stocks — Upside: 0, Support: 4, Consol: 0
+[15:00:35] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-12-07)
+[15:00:35] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
+[15:00:35] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:07] NSE F&O Daily Export starting…
+[15:00:09] F&O list: 217 stocks (Zerodha Live)
+[15:00:09] Downloading 1Y price history for all stocks…
+[15:00:16] Download complete. Running screeners…
+[15:00:16] Market open — fetching live 5-min prices…
+[15:00:24] Live prices fetched for 217 stocks
+[15:00:25] Probable Upside:        15 candidates
+[15:00:25] Support Entry:          15 candidates
+[15:00:25] Consolidation Breakout: 8 candidates
+[15:00:25] Green stocks — Upside: 0, Support: 2, Consol: 0
+[15:00:30] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-12-09)
+[15:00:30] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
+[15:00:30] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:06] NSE F&O Daily Export starting…
+[15:00:06] F&O list: 217 stocks (Cache (fresh))
+[15:00:06] Downloading 1Y price history for all stocks…
+[15:00:15] Download complete. Running screeners…
+[15:00:15] Market open — fetching live 5-min prices…
+[15:00:21] Live prices fetched for 217 stocks
+[15:00:21] Probable Upside:        15 candidates
+[15:00:21] Support Entry:          15 candidates
+[15:00:21] Consolidation Breakout: 12 candidates
+[15:00:21] Green stocks — Upside: 0, Support: 3, Consol: 0
+[15:00:25] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-12-10)
+[15:00:25] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
+[15:00:25] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:07] NSE F&O Daily Export starting…
+[15:00:07] F&O list: 217 stocks (Cache (fresh))
+[15:00:07] Downloading 1Y price history for all stocks…
+[15:00:19] Download complete. Running screeners…
+[15:00:19] Market open — fetching live 5-min prices…
+[15:00:30] Live prices fetched for 217 stocks
+[15:00:30] Probable Upside:        15 candidates
+[15:00:30] Support Entry:          15 candidates
+[15:00:30] Consolidation Breakout: 13 candidates
+[15:00:30] Green stocks — Upside: 0, Support: 2, Consol: 2
+[15:00:34] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-12-11)
+[15:00:35] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
+[15:00:35] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:07] NSE F&O Daily Export starting…
+[15:00:07] F&O list: 217 stocks (Cache (fresh))
+[15:00:07] Downloading 1Y price history for all stocks…
+[15:00:18] Download complete. Running screeners…
+[15:00:18] Market open — fetching live 5-min prices…
+[15:00:28] Live prices fetched for 217 stocks
+[15:00:28] Probable Upside:        15 candidates
+[15:00:28] Support Entry:          15 candidates
+[15:00:28] Consolidation Breakout: 6 candidates
+[15:00:28] Green stocks — Upside: 1, Support: 4, Consol: 0
+[15:00:33] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-12-14)
+[15:00:33] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
+[15:00:33] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:06] NSE F&O Daily Export starting…
+[15:00:06] F&O list: 217 stocks (Cache (fresh))
+[15:00:06] Downloading 1Y price history for all stocks…
+[15:00:13] Download complete. Running screeners…
+[15:00:13] Market open — fetching live 5-min prices…
+[15:00:23] Live prices fetched for 217 stocks
+[15:00:23] Probable Upside:        15 candidates
+[15:00:23] Support Entry:          15 candidates
+[15:00:23] Consolidation Breakout: 9 candidates
+[15:00:23] Green stocks — Upside: 0, Support: 3, Consol: 4
+[15:00:27] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-12-15)
+[15:00:28] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
+[15:00:28] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:07] NSE F&O Daily Export starting…
+[15:00:08] F&O list: 217 stocks (Zerodha Live)
+[15:00:08] Downloading 1Y price history for all stocks…
+[15:00:14] Download complete. Running screeners…
+[15:00:14] Market open — fetching live 5-min prices…
+[15:00:20] Live prices fetched for 217 stocks
+[15:00:21] Probable Upside:        15 candidates
+[15:00:21] Support Entry:          15 candidates
+[15:00:21] Consolidation Breakout: 11 candidates
+[15:00:21] Green stocks — Upside: 0, Support: 4, Consol: 1
+[15:00:25] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-12-16)
+[15:00:26] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
+[15:00:26] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:08] NSE F&O Daily Export starting…
+[15:00:08] F&O list: 217 stocks (Cache (fresh))
+[15:00:08] Downloading 1Y price history for all stocks…
+[15:00:15] Download complete. Running screeners…
+[15:00:15] Market open — fetching live 5-min prices…
+[15:00:23] Live prices fetched for 217 stocks
+[15:00:23] Probable Upside:        15 candidates
+[15:00:23] Support Entry:          15 candidates
+[15:00:23] Consolidation Breakout: 8 candidates
+[15:00:23] Green stocks — Upside: 0, Support: 2, Consol: 2
+[15:00:27] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-12-18)
+[15:00:28] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
+[15:00:28] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:08] NSE F&O Daily Export starting…
+[15:00:08] F&O list: 217 stocks (Cache (fresh))
+[15:00:08] Downloading 1Y price history for all stocks…
+[15:00:19] Download complete. Running screeners…
+[15:00:19] Market open — fetching live 5-min prices…
+[15:00:29] Live prices fetched for 217 stocks
+[15:00:29] Probable Upside:        15 candidates
+[15:00:29] Support Entry:          15 candidates
+[15:00:29] Consolidation Breakout: 11 candidates
+[15:00:29] Green stocks — Upside: 0, Support: 0, Consol: 0
+[15:00:33] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-12-21)
+[15:00:34] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
+[15:00:34] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
+/Users/I325211/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[15:00:05] NSE F&O Daily Export starting…
+[15:00:05] F&O list: 217 stocks (Cache (fresh))
+[15:00:05] Downloading 1Y price history for all stocks…
+[15:00:12] Download complete. Running screeners…
+[15:00:12] Market open — fetching live 5-min prices…
+[15:00:17] Live prices fetched for 217 stocks
+[15:00:17] Probable Upside:        15 candidates
+[15:00:17] Support Entry:          15 candidates
+[15:00:18] Consolidation Breakout: 9 candidates
+[15:00:18] Green stocks — Upside: 0, Support: 2, Consol: 0
+[15:00:22] Saved → /Users/I325211/Local_Project/Analysis/exports/screener_master.xlsx  (tab: 2026-12-22)
+[15:00:22] History updated → /Users/I325211/Local_Project/Analysis/exports/consolidated_history.xlsx
+[15:00:22] Green history saved → /Users/I325211/Local_Project/Analysis/exports/green_history.json
