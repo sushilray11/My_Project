@@ -1528,6 +1528,15 @@ SCAN_GROUPS = {k: SCAN_GROUPS[k] for k in _ORDER if k in SCAN_GROUPS}
 AUTO_SCAN_TICKERS = SCAN_GROUPS["All stocks in list"]
 
 @st.cache_resource
+def _get_yf_lock():
+    """yfinance's multi-ticker download uses shared global state, so concurrent
+    downloads (background auto-scan vs manual scan) corrupt each other.
+    Serialise them with one process-wide lock."""
+    return threading.Lock()
+
+_YF_LOCK = _get_yf_lock()
+
+@st.cache_resource
 def _get_bg_state():
     """Shared dict that persists across reruns — used for background thread communication."""
     return {"running": False, "done": False, "alerts": [], "ts": 0.0, "style": ""}
@@ -1558,7 +1567,7 @@ if now - last_scan >= one_hour and not _bg["running"]:
     _bg["running"] = True
     _iv, _per, _vm, _st = "1d", "1y", 1.1, "Short Term (1–8 weeks)"
 
-    def _do_scan(_iv=_iv, _per=_per, _vm=_vm, _st=_st):
+    def _do_scan(_iv=_iv, _per=_per, _vm=_vm, _st=_st, _lock=_YF_LOCK):
         import yfinance as _yf_scan
         alerts  = []
         tickers = AUTO_SCAN_TICKERS
@@ -1567,11 +1576,12 @@ if now - last_scan >= one_hour and not _bg["running"]:
         for i in range(0, len(tickers), BATCH):
             batch = tickers[i:i + BATCH]
             try:
-                dh = _yf_scan.download(
-                    batch, period=_per, interval=_iv,
-                    auto_adjust=True, progress=False, threads=True,
-                    group_by="ticker",
-                )
+                with _lock:
+                    dh = _yf_scan.download(
+                        batch, period=_per, interval=_iv,
+                        auto_adjust=True, progress=False, threads=True,
+                        group_by="ticker",
+                    )
                 if dh.empty:
                     continue
             except Exception:
@@ -1944,15 +1954,24 @@ elif page == "🔍  Stock Scanner":
                 (bi + BATCH) / (len(tickers_to_scan) + BATCH),
                 text=f"Downloading batch {bi // BATCH + 1} / {-(-len(tickers_to_scan) // BATCH)}…",
             )
-            try:
-                dh = yf.download(
-                    batch, period=period, interval=interval,
-                    auto_adjust=True, progress=False, threads=True,
-                    group_by="ticker",
-                )
-                if dh.empty:
+            # Up to 3 attempts; each retry only re-requests tickers still missing
+            pending = list(batch)
+            for _attempt in range(3):
+                if not pending:
+                    break
+                try:
+                    with _YF_LOCK:   # wait for any background auto-scan download
+                        dh = yf.download(
+                            pending, period=period, interval=interval,
+                            auto_adjust=True, progress=False, threads=True,
+                            group_by="ticker",
+                        )
+                except Exception:
+                    dh = None
+                if dh is None or dh.empty:
+                    time.sleep(1.5)
                     continue
-                for tkr in batch:
+                for tkr in pending:
                     try:
                         if isinstance(dh.columns, pd.MultiIndex):
                             if tkr not in dh.columns.get_level_values(0):
@@ -1962,14 +1981,18 @@ elif page == "🔍  Stock Scanner":
                             df_raw = dh.copy()
                         df_raw.columns = [c.lower() for c in df_raw.columns]
                         if all(c in df_raw.columns for c in ["open", "high", "low", "close", "volume"]):
-                            all_data[tkr] = df_raw[["open", "high", "low", "close", "volume"]].dropna().copy()
+                            clean = df_raw[["open", "high", "low", "close", "volume"]].dropna().copy()
+                            if not clean.empty:
+                                all_data[tkr] = clean
                     except Exception:
                         continue
-            except Exception:
-                continue
+                pending = [t for t in pending if t not in all_data]
+                if pending:
+                    time.sleep(1.0)
 
         # Process each ticker's data for signals
         prog.progress(0.95, text="Calculating signals…")
+        n_scanned = 0
         for tkr, df_raw in all_data.items():
             try:
                 if len(df_raw) < 30:
@@ -1987,9 +2010,11 @@ elif page == "🔍  Stock Scanner":
 
                 sig, price_, rsi_, ema9_, ema21_, vol_, avg_vol_, conds = get_live_signal(df, interval)
 
-                # Only keep signals matching the requested mode
-                if scan_mode == "BUY"  and "BUY"  not in sig: continue
-                if scan_mode == "SELL" and "SELL" not in sig: continue
+                n_scanned += 1
+
+                # Keep signals (and near-miss WATCH rows) matching the requested mode
+                if scan_mode == "BUY"  and not ("BUY"  in sig or "Bullish" in sig): continue
+                if scan_mode == "SELL" and not ("SELL" in sig or "Bearish" in sig): continue
 
                 name = next((n for n, t in NSE_STOCKS.items() if t == tkr), tkr)
 
@@ -2025,6 +2050,8 @@ elif page == "🔍  Stock Scanner":
 
         prog.empty()
         _ms["results"]  = results
+        _ms["n_scanned"] = n_scanned
+        _ms["n_requested"] = len(tickers_to_scan)
         _ms["style"]    = style
         _ms["interval"] = interval
         st.rerun()
@@ -2107,7 +2134,12 @@ elif page == "🔍  Stock Scanner":
         st.info("Select a stock group, then click **🟢 BUY Signals** or **🔴 SELL Signals** to scan.")
     else:
         rdf = pd.DataFrame(results)
-        if rdf.empty or "Signal" not in rdf.columns:
+        n_scanned   = _ms.get("n_scanned", len(rdf))
+        n_requested = _ms.get("n_requested", n_scanned)
+        if n_scanned == 0:
+            st.error(f"No price data could be loaded for any of the {n_requested} stocks "
+                     f"(interval {interval}, period {period}). Check your connection / yfinance rate limits and retry.")
+        elif rdf.empty or "Signal" not in rdf.columns:
             icon = "🟢" if scan_mode == "BUY" else "🔴"
             st.info(f"No {icon} {scan_mode} signals found in the scanned group. Try a different group or interval.")
         else:
@@ -2119,7 +2151,7 @@ elif page == "🔍  Stock Scanner":
             icon = "🟢" if scan_mode == "BUY" else "🔴"
             s1.metric(f"{icon} {label} signals found", len(matches))
             s2.metric("🟡 Almost ready (WATCH)", len(watches))
-            s3.metric("Total scanned", len(rdf))
+            s3.metric("Total scanned", n_scanned)
             st.caption(f"Trading Style: **{scan_style_used}** · {interval} · {period}")
 
             if matches.empty:
@@ -2135,5 +2167,5 @@ elif page == "🔍  Stock Scanner":
 
         _sl_str = f"{atr_sl_mult}×ATR" if use_atr else f"{stop_pct*100:.1f}%"
         _tp_str = f"{atr_tp_mult}×ATR" if use_atr else f"{target_pct*100:.1f}%"
-        st.caption(f"Scanned {len(rdf)} stocks · {interval} · {period} · "
+        st.caption(f"Scanned {n_scanned} of {n_requested} stocks · {interval} · {period} · "
                    f"Vol ≥{vol_mult}x · SL {_sl_str} · TP {_tp_str}")
